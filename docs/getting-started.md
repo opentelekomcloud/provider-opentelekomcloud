@@ -33,7 +33,7 @@ helm repo update
 Finally, install Crossplane using Helm:
 #### Install the T Cloud Public provider
 > [!NOTE]
-> The provider ships hundreds of ManagedResouces by default, which will increase the load on `kube-apiserver`. Please consider using [MRAP](https://docs.crossplane.io/latest/managed-resources/managed-resource-activation-policies/) to only activate needed resources. Crossplane by [default](https://docs.crossplane.io/latest/managed-resources/managed-resource-activation-policies/#activate-everything-default-behavior) activates all controllers and APIs, even the legacy ones. If you are just started using Crossplane we recommend installing with `provider.defaultActivations={"*.opentelekomcloud.m.crossplane.io"} ` to avoid a large number of legacy resources.
+> The provider ships hundreds of ManagedResources by default, which will increase the load on `kube-apiserver`. Please consider using [MRAP](https://docs.crossplane.io/latest/managed-resources/managed-resource-activation-policies/) to only activate needed resources. Crossplane by [default](https://docs.crossplane.io/latest/managed-resources/managed-resource-activation-policies/#activate-everything-default-behavior) activates all controllers and APIs, even the legacy ones. If you are just started using Crossplane we recommend installing with `provider.defaultActivations={"*.opentelekomcloud.m.crossplane.io"} ` to avoid a large number of legacy resources.
 
 
 ```console
