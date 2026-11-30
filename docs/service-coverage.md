@@ -45,7 +45,7 @@ We are continuously onboarding more services. If you have a use case for a servi
 | Data Warehouse Service | dws | dws.opentelekomcloud.m.crossplane.io | 🔵 Available |
 | Cloud Search Service | css | css.opentelekomcloud.m.crossplane.io | 🔵 Available |
 | Cloud Backup and Recovery | cbr | cbr.opentelekomcloud.m.crossplane.io | 🔵 Available |
-| Distributed Message Service | dms | dms.opentelekomcloud.m.crossplane.io | 🔵 Available |
+| Distributed Message Service (for RabbitMQ - legacy) | dms | dms.opentelekomcloud.m.crossplane.io | 🔵 Available |
 | Simple Message Notification | smn | smn.opentelekomcloud.m.crossplane.io | 🔵 Available |
 | API Gateway | apigw | apigw.opentelekomcloud.m.crossplane.io | 🔵 Available |
 | Enterprise Router | er | er.opentelekomcloud.m.crossplane.io | 🔵 Available |
