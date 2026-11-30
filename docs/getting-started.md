@@ -65,7 +65,7 @@ EOF
 
 ### Configure the provider
 
-[ClusterProviderConfig](https://github.com/opentelekomcloud/provider-opentelekomcloud/tree/main/examples/namespaced/providerconfig) setup with secret:
+[ClusterProviderConfig](../examples/namespaced/providerconfig) setup with secret:
 
 ```console
 cat <<EOF | kubectl apply -f -
