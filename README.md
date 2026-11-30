@@ -9,7 +9,7 @@
 
 You can find all supported resources bundled in the **T Cloud Public** provider at the [Upbound Marketplace](https://marketplace.upbound.io/providers/opentelekomcloud/provider-opentelekomcloud/).
 
-Please note that some services are not yet fully configured. While you can still provision and manage these services, cross resource value assignment is not configured for them. In such cases, cross-resource identifiers must be configured manually. To see the state of the individual services please see the [service coverage](docs/service-coverage.md).
+Please note that some services are not yet fully configured. While you can still provision and manage these services, cross-resource value assignment is not configured for them. In such cases, cross-resource identifiers must be configured manually. To see the state of the individual services please see the [service coverage](docs/service-coverage.md).
 
 ## Documentation
 
