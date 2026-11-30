@@ -23,7 +23,6 @@ We are continuously onboarding more services. If you have a use case for a servi
 | Object Storage Service | [obs](../examples/namespaced/obs) | obs.opentelekomcloud.m.crossplane.io | 🟢 Verified |
 | Scalable File Service & SFS Turbo | [sfs](../examples/namespaced/sfs) | sfs.opentelekomcloud.m.crossplane.io | 🟢 Verified |
 | Virtual Private Cloud | [vpc](../examples/namespaced/vpc) | vpc.opentelekomcloud.m.crossplane.io<br>networking.opentelekomcloud.m.crossplane.io | 🟢 Verified |
-| Elastic Load Balancing | [elb](../examples/namespaced/lb) | lb.opentelekomcloud.m.crossplane.io | 🟢 Verified |
 | Domain Name Service | [dns](../examples/namespaced/dns) | dns.opentelekomcloud.m.crossplane.io | 🟢 Verified |
 | NAT Gateway | [nat](../examples/namespaced/nat) | nat.opentelekomcloud.m.crossplane.io | 🟢 Verified |
 | Elastic IP | [eip](../examples/namespaced/vpc) | vpc.opentelekomcloud.m.crossplane.io | 🟢 Verified |
@@ -37,13 +36,11 @@ We are continuously onboarding more services. If you have a use case for a servi
 | Image Management Service | ims | ims.opentelekomcloud.m.crossplane.io<br>images.opentelekomcloud.m.crossplane.io | 🔵 Available |
 | FunctionGraph | fgs | fgs.opentelekomcloud.m.crossplane.io | 🔵 Available |
 | Dedicated Host | deh | deh.opentelekomcloud.m.crossplane.io | 🔵 Available |
-| Resource Formation Service | rfs | rts.opentelekomcloud.m.crossplane.io | 🔵 Available |
 | Cloud Trace Service | cts | cts.opentelekomcloud.m.crossplane.io | 🔵 Available |
 | Tag Management Service | tms | tms.opentelekomcloud.m.crossplane.io | 🔵 Available |
 | Config | rms | rms.opentelekomcloud.m.crossplane.io | 🔵 Available |
 | Application Service Mesh | asm | asm.opentelekomcloud.m.crossplane.io | 🔵 Available |
 | Host Security Service | hss | hss.opentelekomcloud.m.crossplane.io | 🔵 Available |
-| Web Application Firewall (Classic) | waf | waf.opentelekomcloud.m.crossplane.io | 🔵 Available |
 | Cloud Firewall | cfw | cfw.opentelekomcloud.m.crossplane.io | 🔵 Available |
 | Data Warehouse Service | dws | dws.opentelekomcloud.m.crossplane.io | 🔵 Available |
 | Cloud Search Service | css | css.opentelekomcloud.m.crossplane.io | 🔵 Available |
@@ -63,6 +60,7 @@ We are continuously onboarding more services. If you have a use case for a servi
 | Virtual Private Cloud Firewall | fw | fw.opentelekomcloud.m.crossplane.io | 🔵 Available |
 | Object Storage Service (S3) | s3 | s3.opentelekomcloud.m.crossplane.io | 🔵 Available |
 | Auto Scaling | as | - | 🔴 Unavailable |
+| Resource Formation Service | rfs | rts.opentelekomcloud.m.crossplane.io | 🔴 Unavailable |
 | Enterprise Project Service | eps | - | 🔴 Unavailable |
 | Cloud Eye | ces | - | 🔴 Unavailable |
 | Cloud Container Instance | cci | - | 🔴 Unavailable |
