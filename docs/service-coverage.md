@@ -31,8 +31,8 @@ We are continuously onboarding more services. If you have a use case for a servi
 | Document Database Service | [dds](../examples/namespaced/dds) | dds.opentelekomcloud.m.crossplane.io | 🟢 Verified |
 | Distributed Message Service (for Kafka) | [dms](../examples/namespaced/dms) | dms.opentelekomcloud.m.crossplane.io | 🟢 Verified |
 | Web Application Firewall | [waf](../examples/namespaced/waf) | waf.opentelekomcloud.m.crossplane.io | 🟢 Verified |
+| Dedicated Load Balancer | [dlb](../examples/namespaced/lb) | lb.opentelekomcloud.m.crossplane.io | 🟢 Verified |
 | Block Storage Service | blockstorage | blockstorage.opentelekomcloud.m.crossplane.io | 🔵 Available |
-| Dedicated Load Balancer | dlb | lb.opentelekomcloud.m.crossplane.io | 🔵 Available |
 | Image Management Service | ims | ims.opentelekomcloud.m.crossplane.io<br>images.opentelekomcloud.m.crossplane.io | 🔵 Available |
 | FunctionGraph | fgs | fgs.opentelekomcloud.m.crossplane.io | 🔵 Available |
 | Dedicated Host | deh | deh.opentelekomcloud.m.crossplane.io | 🔵 Available |
