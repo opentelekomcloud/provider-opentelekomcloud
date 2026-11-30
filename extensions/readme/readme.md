@@ -5,7 +5,6 @@
 ## Provider Resources Overview
 
 `provider-opentelekomcloud` is built on top of the [Terraform T Cloud Public provider](https://github.com/opentelekomcloud/terraform-provider-opentelekomcloud)
-.
 
 Please note that some services are not yet fully configured. While you can still provision and manage these services, cross-resource value assignment is not configured for them. In such cases, cross-resource identifiers must be configured manually. You can check our current [service coverage](https://github.com/opentelekomcloud/provider-opentelekomcloud/blob/main/docs/service-coverage.md).
 
