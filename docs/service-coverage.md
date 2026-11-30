@@ -45,7 +45,6 @@ We are continuously onboarding more services. If you have a use case for a servi
 | Data Warehouse Service | dws | dws.opentelekomcloud.m.crossplane.io | 🔵 Available |
 | Cloud Search Service | css | css.opentelekomcloud.m.crossplane.io | 🔵 Available |
 | Cloud Backup and Recovery | cbr | cbr.opentelekomcloud.m.crossplane.io | 🔵 Available |
-| Distributed Message Service (for RocketMQ) | dms | - | 🔴 Unavailable |
 | Distributed Message Service | dms | dms.opentelekomcloud.m.crossplane.io | 🔵 Available |
 | Simple Message Notification | smn | smn.opentelekomcloud.m.crossplane.io | 🔵 Available |
 | API Gateway | apigw | apigw.opentelekomcloud.m.crossplane.io | 🔵 Available |
@@ -59,6 +58,7 @@ We are continuously onboarding more services. If you have a use case for a servi
 | Private NAT | privatenat | privatenat.opentelekomcloud.m.crossplane.io | 🔵 Available |
 | Virtual Private Cloud Firewall | fw | fw.opentelekomcloud.m.crossplane.io | 🔵 Available |
 | Object Storage Service (S3) | s3 | s3.opentelekomcloud.m.crossplane.io | 🔵 Available |
+| Distributed Message Service (for RocketMQ) | dms | - | 🔴 Unavailable |
 | Auto Scaling | as | - | 🔴 Unavailable |
 | Resource Formation Service | rfs | rts.opentelekomcloud.m.crossplane.io | 🔴 Unavailable |
 | Enterprise Project Service | eps | - | 🔴 Unavailable |
