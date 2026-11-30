@@ -60,7 +60,7 @@ We are continuously onboarding more services. If you have a use case for a servi
 | Object Storage Service (S3) | s3 | s3.opentelekomcloud.m.crossplane.io | 🔵 Available |
 | Distributed Message Service (for RocketMQ) | dms | - | 🔴 Unavailable |
 | Auto Scaling | as | - | 🔴 Unavailable |
-| Resource Formation Service | rfs | rts.opentelekomcloud.m.crossplane.io | 🔴 Unavailable |
+| Resource Formation Service | rfs | - | 🔴 Unavailable |
 | Enterprise Project Service | eps | - | 🔴 Unavailable |
 | Cloud Eye | ces | - | 🔴 Unavailable |
 | Cloud Container Instance | cci | - | 🔴 Unavailable |
