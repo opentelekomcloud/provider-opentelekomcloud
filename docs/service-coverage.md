@@ -1,6 +1,6 @@
 # T Cloud Public Service Coverage
 
-We are continuously onboarding more services. If you have a use case for a service that is not yet available, you can request it's implementation by creating a GitHub issue with a brief description of your use case.
+We are continuously onboarding more services. If you have a use case for a service that is not yet available, you can request its implementation by creating a GitHub issue with a brief description of your use case.
 
 ### State of services
 
