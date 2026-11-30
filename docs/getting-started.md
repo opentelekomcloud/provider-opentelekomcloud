@@ -59,7 +59,7 @@ kind: Provider
 metadata:
   name: provider-opentelekomcloud
 spec:
-  package: xpkg.upbound.io/opentelekomcloud/provider-opentelekomcloud:v0.9.0
+  package: xpkg.upbound.io/opentelekomcloud/provider-opentelekomcloud:<VERSION_NUMBER>
 EOF
 ```
 
