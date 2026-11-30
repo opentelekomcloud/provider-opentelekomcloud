@@ -25,7 +25,7 @@ Best practices and other important provider documentation can be found in the [`
 | [Service coverage](docs/service-coverage.md) | State of service onboarding and coverage in the provider. |
 | [Service roadmap](docs/service-roadmap.md) | Planned service onboarding work. |
 | [Upgrading the provider](docs/upgrade-the-provider.md) | How to upgrade an installed provider package. |
-| [Web Identity authentication](docs/webidentity/README.md) | Workload identity(secretless) authentication for the namespaced APIs. |
+| [Web Identity authentication](docs/webidentity/README.md) | Workload identity (secretless) authentication for the namespaced APIs. |
 | [Namespaced examples](examples/namespaced/) | Verified example manifests for the namespaced APIs, grouped by service. |
 
 ## Getting Started
