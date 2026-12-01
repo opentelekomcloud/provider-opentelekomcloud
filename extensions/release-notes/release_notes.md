@@ -13,6 +13,7 @@
 * fix(clusterv3.cce): disable late-init for conflicting `masters`/`multi_az` by @dombisza in https://github.com/opentelekomcloud/provider-opentelekomcloud/pull/214
 * Add `DMS` references and `TopicV2` #7 by @bakhterets in https://github.com/opentelekomcloud/provider-opentelekomcloud/pull/203
 * fix(lb): use SSA map list for `public_ip` to unblock `LoadbalancerV3`refresh by @dombisza in https://github.com/opentelekomcloud/provider-opentelekomcloud/pull/217
+* docs: revamp readme.md and add service coverage by @dombisza in https://github.com/opentelekomcloud/provider-opentelekomcloud/pull/212
 
 ## New Contributors
 * @bakhterets made their first contribution in https://github.com/opentelekomcloud/provider-opentelekomcloud/pull/203
