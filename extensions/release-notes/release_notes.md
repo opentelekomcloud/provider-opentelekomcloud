@@ -1,3 +1,25 @@
+# v1.2.0
+
+## What's Changed
+* upbound release notes for `v1.1.0` by @dombisza in https://github.com/opentelekomcloud/provider-opentelekomcloud/pull/193
+* [feat] LTS implementation by @dombisza in https://github.com/opentelekomcloud/provider-opentelekomcloud/pull/194
+* [feat] add missing `RDS` #56 `VPC` #55 resources by @dombisza in https://github.com/opentelekomcloud/provider-opentelekomcloud/pull/198
+* [doc] best practices by @dombisza in https://github.com/opentelekomcloud/provider-opentelekomcloud/pull/200
+* docs: webidentity auth flow by @dombisza in https://github.com/opentelekomcloud/provider-opentelekomcloud/pull/204
+* chore(tf): bump provider to `1.37.14` by @dombisza in https://github.com/opentelekomcloud/provider-opentelekomcloud/pull/207
+* feat(WAF)!: onboard service and replace kinds by @dombisza in https://github.com/opentelekomcloud/provider-opentelekomcloud/pull/205
+* fix(initProvider): populate `managementPolicies` into terraform `WorkspaceStore` by @dombisza in https://github.com/opentelekomcloud/provider-opentelekomcloud/pull/210
+* chore(deps): bump go.opentelemetry.io/otel/trace from 1.44.0 to 1.47.0 in the go_modules group across 1 directory by @dependabot[bot] in https://github.com/opentelekomcloud/provider-opentelekomcloud/pull/201
+* fix(clusterv3.cce): disable late-init for conflicting `masters`/`multi_az` by @dombisza in https://github.com/opentelekomcloud/provider-opentelekomcloud/pull/214
+* Add `DMS` references and `TopicV2` #7 by @bakhterets in https://github.com/opentelekomcloud/provider-opentelekomcloud/pull/203
+* fix(lb): use SSA map list for `public_ip` to unblock `LoadbalancerV3`refresh by @dombisza in https://github.com/opentelekomcloud/provider-opentelekomcloud/pull/217
+* docs: revamp readme.md and add service coverage by @dombisza in https://github.com/opentelekomcloud/provider-opentelekomcloud/pull/212
+
+## New Contributors
+* @bakhterets made their first contribution in https://github.com/opentelekomcloud/provider-opentelekomcloud/pull/203
+
+**Full Changelog**: https://github.com/opentelekomcloud/provider-opentelekomcloud/compare/v1.1.0...v1.2.0
+
 # v1.1.0
 
 ## What's Changed
