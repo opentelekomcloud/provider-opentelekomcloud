@@ -28,6 +28,11 @@ Use `opentelekomcloud_networking_*` only for constructs that have no VPC equival
 
 See [Best practices](../docs/best-practices.md) for the user-facing guidance.
 
+## Known quirks
+
+### `ConflictsWith` pairs and late-initialization
+Upjet's late-initializer copies non-zero `Optional + Computed` fields reported by Terraform `Read` into `spec.forProvider`. If the user configured a mutually exclusive argument (`ConflictsWith`), every refresh then fails with `Conflicting configuration arguments`. Fix by adding the pair to `LateInitializer.IgnoredFields` in the namespaced configurator — see #214 for an example.
+
 ## Building and running the provider
 
 ### After cloning the repository fetch the [crossplane/build](https://github.com/crossplane/build/) submodule
