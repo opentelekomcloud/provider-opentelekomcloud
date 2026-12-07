@@ -45,6 +45,9 @@ func Configure(p *config.Provider) {
 		}
 	})
 	p.AddResourceConfigurator("opentelekomcloud_identity_protocol_v3", func(r *config.Resource) {
+		r.LateInitializer = config.LateInitializer{
+			IgnoredFields: []string{"metadata", "access_config"},
+		}
 		r.References["provider_id"] = config.Reference{
 			TerraformName:     "opentelekomcloud_identity_provider_v3",
 			SelectorFieldName: "ProviderSelector",
