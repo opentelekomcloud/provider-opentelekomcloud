@@ -9,6 +9,10 @@ The [Terraform T Cloud Public](https://github.com/opentelekomcloud/terraform-pro
 
 If you have a use case for a service that is missing or only partially implemented, feel free to open an issue describing your needs and explaining why the service is important to you. If you’d like to contribute the implementation yourself, we recommend reviewing [Adding a new resource](https://github.com/crossplane/upjet/blob/main/docs/adding-new-resource.md), [Configure a resource](https://github.com/crossplane/upjet/blob/main/docs/configuring-a-resource.md), and this example [PR](https://github.com/opentelekomcloud/provider-opentelekomcloud/pull/33) to help you get started.
 
+## Known quirks
+
+### `ConflictsWith` pairs and late-initialization
+Upjet's late-initializer copies non-zero `Optional + Computed` fields reported by Terraform `Read` into `spec.forProvider`. If the user configured a mutually exclusive argument (`ConflictsWith`), every refresh then fails with `Conflicting configuration arguments`. Fix by adding the pair to `LateInitializer.IgnoredFields` in the namespaced configurator — see #214 for an example.
 
 ## Building and running the provider
 
