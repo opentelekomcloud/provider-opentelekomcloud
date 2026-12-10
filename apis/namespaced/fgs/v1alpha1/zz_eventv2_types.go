@@ -20,7 +20,19 @@ type EventV2InitParameters struct {
 	// The value is the base64 encoding of the JSON string.
 	Content *string `json:"content,omitempty" tf:"content,omitempty"`
 
+	// Reference to a FunctionV2 in fgs to populate functionUrn.
+	// +kubebuilder:validation:Optional
+	FunctionRef *v1.NamespacedReference `json:"functionRef,omitempty" tf:"-"`
+
+	// Selector for a FunctionV2 in fgs to populate functionUrn.
+	// +kubebuilder:validation:Optional
+	FunctionSelector *v1.NamespacedSelector `json:"functionSelector,omitempty" tf:"-"`
+
 	// Specifies the URN of the function to which the event belongs.
+	// +crossplane:generate:reference:type=github.com/opentelekomcloud/provider-opentelekomcloud/apis/namespaced/fgs/v1alpha1.FunctionV2
+	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath("urn",true)
+	// +crossplane:generate:reference:refFieldName=FunctionRef
+	// +crossplane:generate:reference:selectorFieldName=FunctionSelector
 	FunctionUrn *string `json:"functionUrn,omitempty" tf:"function_urn,omitempty"`
 
 	// Specifies the function event name.
@@ -58,7 +70,19 @@ type EventV2Parameters struct {
 	// +kubebuilder:validation:Optional
 	Content *string `json:"content,omitempty" tf:"content,omitempty"`
 
+	// Reference to a FunctionV2 in fgs to populate functionUrn.
+	// +kubebuilder:validation:Optional
+	FunctionRef *v1.NamespacedReference `json:"functionRef,omitempty" tf:"-"`
+
+	// Selector for a FunctionV2 in fgs to populate functionUrn.
+	// +kubebuilder:validation:Optional
+	FunctionSelector *v1.NamespacedSelector `json:"functionSelector,omitempty" tf:"-"`
+
 	// Specifies the URN of the function to which the event belongs.
+	// +crossplane:generate:reference:type=github.com/opentelekomcloud/provider-opentelekomcloud/apis/namespaced/fgs/v1alpha1.FunctionV2
+	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath("urn",true)
+	// +crossplane:generate:reference:refFieldName=FunctionRef
+	// +crossplane:generate:reference:selectorFieldName=FunctionSelector
 	// +kubebuilder:validation:Optional
 	FunctionUrn *string `json:"functionUrn,omitempty" tf:"function_urn,omitempty"`
 
@@ -105,7 +129,6 @@ type EventV2 struct {
 	metav1.TypeMeta   `json:",inline"`
 	metav1.ObjectMeta `json:"metadata,omitempty"`
 	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.content) || (has(self.initProvider) && has(self.initProvider.content))",message="spec.forProvider.content is a required parameter"
-	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.functionUrn) || (has(self.initProvider) && has(self.initProvider.functionUrn))",message="spec.forProvider.functionUrn is a required parameter"
 	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.name) || (has(self.initProvider) && has(self.initProvider.name))",message="spec.forProvider.name is a required parameter"
 	Spec   EventV2Spec   `json:"spec"`
 	Status EventV2Status `json:"status,omitempty"`

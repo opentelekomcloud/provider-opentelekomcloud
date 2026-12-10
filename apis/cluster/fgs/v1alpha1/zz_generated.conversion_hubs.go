@@ -7,6 +7,9 @@
 package v1alpha1
 
 // Hub marks this type as a conversion hub.
+func (tr *AliasV2) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *AsyncInvokeConfigV2) Hub() {}
 
 // Hub marks this type as a conversion hub.
@@ -17,6 +20,9 @@ func (tr *EventV2) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *FunctionV2) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *PublishVersionV2) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *TriggerV2) Hub() {}

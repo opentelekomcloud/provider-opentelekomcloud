@@ -10,5 +10,7 @@ metadata:
 spec:
   forProvider:
     content: ${base64encode(var.event_content)}
-    functionUrn: ${var.function_urn}
+    functionSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
     name: ${var.event_name}
