@@ -102,10 +102,12 @@ import (
 	vpcattachmentv3 "github.com/opentelekomcloud/provider-opentelekomcloud/internal/controller/cluster/er/vpcattachmentv3"
 	snapshotv2 "github.com/opentelekomcloud/provider-opentelekomcloud/internal/controller/cluster/evs/snapshotv2"
 	volumev3 "github.com/opentelekomcloud/provider-opentelekomcloud/internal/controller/cluster/evs/volumev3"
+	aliasv2 "github.com/opentelekomcloud/provider-opentelekomcloud/internal/controller/cluster/fgs/aliasv2"
 	asyncinvokeconfigv2 "github.com/opentelekomcloud/provider-opentelekomcloud/internal/controller/cluster/fgs/asyncinvokeconfigv2"
 	dependencyversionv2 "github.com/opentelekomcloud/provider-opentelekomcloud/internal/controller/cluster/fgs/dependencyversionv2"
 	eventv2 "github.com/opentelekomcloud/provider-opentelekomcloud/internal/controller/cluster/fgs/eventv2"
 	functionv2 "github.com/opentelekomcloud/provider-opentelekomcloud/internal/controller/cluster/fgs/functionv2"
+	publishversionv2 "github.com/opentelekomcloud/provider-opentelekomcloud/internal/controller/cluster/fgs/publishversionv2"
 	triggerv2 "github.com/opentelekomcloud/provider-opentelekomcloud/internal/controller/cluster/fgs/triggerv2"
 	firewallgroupv2 "github.com/opentelekomcloud/provider-opentelekomcloud/internal/controller/cluster/fw/firewallgroupv2"
 	policyv2 "github.com/opentelekomcloud/provider-opentelekomcloud/internal/controller/cluster/fw/policyv2"
@@ -365,10 +367,12 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		vpcattachmentv3.Setup,
 		snapshotv2.Setup,
 		volumev3.Setup,
+		aliasv2.Setup,
 		asyncinvokeconfigv2.Setup,
 		dependencyversionv2.Setup,
 		eventv2.Setup,
 		functionv2.Setup,
+		publishversionv2.Setup,
 		triggerv2.Setup,
 		firewallgroupv2.Setup,
 		policyv2.Setup,
@@ -634,10 +638,12 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		vpcattachmentv3.SetupGated,
 		snapshotv2.SetupGated,
 		volumev3.SetupGated,
+		aliasv2.SetupGated,
 		asyncinvokeconfigv2.SetupGated,
 		dependencyversionv2.SetupGated,
 		eventv2.SetupGated,
 		functionv2.SetupGated,
+		publishversionv2.SetupGated,
 		triggerv2.SetupGated,
 		firewallgroupv2.SetupGated,
 		policyv2.SetupGated,

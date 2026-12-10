@@ -1158,6 +1158,7 @@ resources:
               manifest: |-
                 {
                   "function_urn": "${var.function_urn}",
+                  "function_version": "latest",
                   "gateway_id": "${var.gateway_id}",
                   "identity": [
                     {
@@ -1175,7 +1176,16 @@ resources:
                 name: var.authorizer_name
         argumentDocs:
             created_at: '- The creation time of the custom authorizer.'
-            function_urn: '- (Required, String) Specifies the uniform function URN of the function graph resource.'
+            function_alias_uri: |-
+                - (Optional, String) Specifies the version alias URN of the function graph resource.
+                If both function_alias_uri and function_version are specified, the alias URN is used and the version
+                is ignored.
+            function_urn: |-
+                - (Required, String) Specifies the uniform function URN of the function graph resource,
+                without version, e.g. urn:fss:eu-de:{project_id}:function:default:{function_name}.
+            function_version: |-
+                - (Optional, String) Specifies the version of the function graph resource, e.g. latest.
+                If omitted, the version suffix of function_urn is used.
             gateway_id: |-
                 - (Required, String, ForceNew) Specifies an ID of the APIGW dedicated instance to which the
                 custom authorizer belongs to.
@@ -1203,6 +1213,9 @@ resources:
                 - (Optional, String, ForceNew) Specifies the custom authorize type.
                 The valid values are FRONTEND and BACKEND. Defaults to FRONTEND.
                 Changing this will create a new custom authorizer resource.
+            urn:fss:eu-de:{project_id}:function:default:{function_name}:latest: |-
+                ). In this case, the suffix is
+                sent to the API as the function version when function_version is omitted.
             user_data: |-
                 - (Optional, String) Specifies the user data, which can contain a maximum of 2,048 characters.
                 The user data is used by APIGW to invoke the specified authentication function when accessing the backend service.
@@ -4486,13 +4499,70 @@ resources:
               references:
                 cluster_id: var.cluster_id
                 key_pair: var.ssh_key
+            - name: node_pool
+              manifest: |-
+                {
+                  "availability_zone": "${var.availability_zone}",
+                  "cluster_id": "${var.cluster_id}",
+                  "data_volumes": [
+                    {
+                      "size": 100,
+                      "volumetype": "SSD"
+                    }
+                  ],
+                  "extension_scale_groups": [
+                    {
+                      "metadata": [
+                        {
+                          "name": "extra-flavor"
+                        }
+                      ],
+                      "spec": [
+                        {
+                          "autoscaling": [
+                            {
+                              "enable": true,
+                              "extension_priority": 1,
+                              "max_node_count": 5,
+                              "min_node_count": 1
+                            }
+                          ],
+                          "az": "${var.availability_zone}",
+                          "flavor": "s2.xlarge.2"
+                        }
+                      ]
+                    }
+                  ],
+                  "flavor": "s2.large.2",
+                  "initial_node_count": 1,
+                  "key_pair": "${var.ssh_key}",
+                  "max_node_count": 10,
+                  "min_node_count": 1,
+                  "name": "opentelekomcloud-cce-node-pool",
+                  "os": "HCE OS 2.0",
+                  "root_volume": [
+                    {
+                      "size": 40,
+                      "volumetype": "SSD"
+                    }
+                  ],
+                  "scale_enable": true
+                }
+              references:
+                availability_zone: var.availability_zone
+                cluster_id: var.cluster_id
+                extension_scale_groups.spec.az: var.availability_zone
+                key_pair: var.ssh_key
         argumentDocs:
             agency_name: '- (Optional, String, ForceNew) IAM agency name. Changing this parameter will create a new resource.'
+            autoscaling: '- (Optional, List) Autoscaling configuration for the extended scaling group.'
             availability_zone: |-
                 - (Required, ForceNew, String) Specify the name of the available partition (AZ). If zone is not
                 specified than node_pool will be in randomly selected AZ. The default value is random. Changing
                 this parameter will create a new resource.
+            az: '- (Optional, String) Availability zone. If omitted, the default scaling group availability zone is used.'
             'billing_mode ': '- Billing mode of a node.'
+            capacity_reservation_specification: '- (Optional, List) Capacity reservation configuration.'
             cluster_id: '- (Required, ForceNew, String) ID of the cluster. Changing this parameter will create a new resource.'
             create: '- Default is 30 minutes.'
             data_volumes: '- (Required, List, ForceNew) Represents the data disk to be created. Changing this parameter will create a new resource.'
@@ -4504,10 +4574,15 @@ resources:
                 - (Optional, String, ForceNew) ConfigMap of the Docker data disk.
                 Changing this parameter will create a new node.
             effect: '- (Optional, String) Available options are NoSchedule, PreferNoSchedule, and NoExecute.'
+            enable: '- (Optional, Bool) Whether autoscaling is enabled for this scaling group.'
             extend_param: |-
                 DEPRECATED - (Optional, String, ForceNew) Disk expansion parameters.
                 Please use alternative parameter extend_params.
             extend_params: '- (Optional, Map, ForceNew) Disk expansion parameters. A list of strings which describes additional disk parameters.'
+            extension_priority: '- (Optional, Int) Scaling group priority. A larger value indicates a higher priority.'
+            extension_scale_groups: |-
+                - (Optional, List) Configuration of additional scaling groups whose node flavor or
+                availability zone differs from the default node template. The order of groups is preserved in Terraform state.
             flavor: '- (Required, ForceNew, String) Specifies the flavor id. Changing this parameter will create a new resource.'
             hostname_config_type: |-
                 - (Optional, Computed, String, ForceNew) Kubernetes node name configuration type.
@@ -4516,7 +4591,7 @@ resources:
                 cceNodeName - Use the CCE node name as the Kubernetes node name.
                 When omitted for a new node pool, the provider explicitly requests privateIp.
                 For existing and imported node pools, an omitted argument preserves the API-reported type.
-            id: '- Specifies a resource ID in UUID format.'
+            id: '- (Optional, String) ID of the private pool. This is required when preference is targeted.'
             initial_node_count: '- (Required, Int) Initial number of expected nodes in the node pool.'
             k8s_tags: '- (Optional, Map) Tags of a Kubernetes node, key/value pair format.'
             key: '- (Required, String) A key must contain 1 to 63 characters starting with a letter or digit. Only letters, digits, hyphens (-), underscores (_), and periods (.) are allowed. A DNS subdomain name can be used as the prefix of a key.'
@@ -4530,6 +4605,7 @@ resources:
             max_pods: |-
                 - (Optional, Int, ForceNew) The maximum number of instances a node is allowed to create.
                 Changing this parameter will create a new node pool.
+            metadata: '- (Optional, List) Basic information about the extended scaling group.'
             min_node_count: '- (Optional, Int) Minimum number of nodes allowed if auto scaling is enabled.'
             name: '- (Required, String) Node Pool Name.'
             os: '- (Optional, ForceNew, String) Node OS. Changing this parameter will create a new resource.'
@@ -4540,6 +4616,7 @@ resources:
             postinstall: |-
                 - (Optional, String) Script required after installation. The input value can be a Base64 encoded string or not.
                 Changing this parameter will create a new resource.
+            preference: '- (Optional, String) Capacity reservation preference. Supported values are none and targeted.'
             preinstall: |-
                 - (Optional, String) Script required before installation. The input value can be a Base64 encoded string or not.
                 Changing this parameter will create a new resource.
@@ -4558,6 +4635,7 @@ resources:
                 the rules of the port on which CCE running depends.
             server_group_reference: '- (Optional, String, ForceNew) ECS group ID. If this parameter is specified, all nodes in the node pool will be created in this ECS group.'
             size: '- (Required, Int, ForceNew) Disk size in GB.'
+            spec: '- (Optional, List) Configuration that differs from the default scaling group.'
             status: '- Node status information.'
             storage: |-
                 - (Optional, String, ForceNew) Specifies the json string vary depending on CCE node pools storage options.
@@ -4565,6 +4643,7 @@ resources:
                 for actual fields.
             subnet_id: '- (Optional, String, ForceNew) The ID of the subnet to which the NIC belongs. Changing this parameter will create a new resource.'
             taints: '- (Optional, List) Taints to created nodes to configure anti-affinity.'
+            uid: '- (Computed, String) Server-generated ID of the extended scaling group.'
             update: '- Default is 30 minutes.'
             user_tags: '- (Optional, Map) Tag of a VM, key/value pair format.'
             v1.30: |-
@@ -11687,14 +11766,19 @@ resources:
         argumentDocs:
             access_policy: '- (Required) Permission type. Possible values:'
             all: ': publish and subscribe permissions.'
-            instance_id: '- (Required) Indicates the ID of primary DMS instance.'
+            instance_id: |-
+                - (Required) Indicates the ID of primary DMS instance.
+                Changing this creates a new resource.
             owner: '- Indicates whether the user is the one selected during topic creation.'
             policies: |-
                 - (Required) Indicates policy configuration for the topic.
+                Changing this replaces the policies of the topic in place.
                 Supported fields:
             pub: ': publish permissions.'
             sub: ': subscribe permissions.'
-            topic_name: '- (Required) Indicates the name of a topic.'
+            topic_name: |-
+                - (Required) Indicates the name of a topic.
+                Changing this creates a new resource.
             topic_type: '- Indicates topic type. 0: common topic; 1: system (internal) topic.'
             username: '- (Required) DMS instance user name.'
         importStatements: []
@@ -11734,6 +11818,56 @@ resources:
             username: |-
                 - (Required) Indicates a username. A username consists of 4 to 64 characters
                 and supports only letters, digits, and hyphens (-).
+        importStatements: []
+    opentelekomcloud_dns_endpoint_v2:
+        subCategory: Domain Name Service (DNS)
+        description: Manages a DNS resolver endpoint resource within OpenTelekomCloud.
+        name: opentelekomcloud_dns_endpoint_v2
+        title: opentelekomcloud_dns_endpoint_v2
+        examples:
+            - name: inbound
+              manifest: |-
+                {
+                  "direction": "inbound",
+                  "ip_addresses": [
+                    {
+                      "subnet_id": "${var.subnet_id}"
+                    },
+                    {
+                      "ip": "192.168.0.100",
+                      "subnet_id": "${var.subnet_id}"
+                    }
+                  ],
+                  "name": "inbound-endpoint"
+                }
+              references:
+                ip_addresses.subnet_id: var.subnet_id
+        argumentDocs:
+            create: '- Default is 10 minutes.'
+            created_at: '- The creation time.'
+            delete: '- Default is 10 minutes.'
+            direction: |-
+                - (Required, String, ForceNew) The endpoint direction. Valid values are inbound and outbound.
+                Changing this creates a new endpoint.
+            id: '- The endpoint ID.'
+            ip_addresses: |-
+                - (Required, List) The IP addresses of the endpoint. At least 2 and at most 6 addresses
+                can be specified. The ip_addresses structure is documented below.
+            ip_addresses.ip: |-
+                - (Optional, String) The IP address. It must belong to the subnet.
+                If omitted, an address is assigned automatically.
+            ip_addresses.subnet_id: '- (Required, String) The ID of the VPC subnet (network_id of opentelekomcloud_vpc_subnet_v1).'
+            ip_addresses/ip_address_id: '- The ID of the IP address.'
+            name: |-
+                - (Required, String) The endpoint name. It can contain 1 to 64 characters.
+                Only letters, digits, underscores (_), hyphens (-) and periods (.) are allowed.
+            region: |-
+                - (Optional, String, ForceNew) The region in which to create the endpoint.
+                If omitted, the region argument of the provider is used. Changing this creates a new endpoint.
+            status: '- The endpoint status.'
+            update: '- Default is 10 minutes.'
+            updated_at: '- The last update time.'
+            vpc_id: '- The ID of the VPC to which the endpoint belongs.'
         importStatements: []
     opentelekomcloud_dns_ptrrecord_v2:
         subCategory: Domain Name Service (DNS)
@@ -11836,6 +11970,66 @@ resources:
             zone_id: |-
                 - (Required) The ID of the zone in which to create the record set.
                 Changing this creates a new DNS  record set.
+        importStatements: []
+    opentelekomcloud_dns_resolver_rule_v2:
+        subCategory: Domain Name Service (DNS)
+        description: Manages a DNS resolver (endpoint) rule resource within OpenTelekomCloud.
+        name: opentelekomcloud_dns_resolver_rule_v2
+        title: opentelekomcloud_dns_resolver_rule_v2
+        examples:
+            - name: rule
+              manifest: |-
+                {
+                  "domain_name": "example.com",
+                  "endpoint_id": "${opentelekomcloud_dns_endpoint_v2.outbound.id}",
+                  "ip_addresses": [
+                    "10.0.0.53",
+                    "10.0.1.53"
+                  ],
+                  "name": "forward-example",
+                  "vpc_ids": [
+                    "${var.vpc_id}"
+                  ]
+                }
+              references:
+                endpoint_id: opentelekomcloud_dns_endpoint_v2.outbound.id
+                vpc_ids: var.vpc_id
+              dependencies:
+                opentelekomcloud_dns_endpoint_v2.outbound: |-
+                    {
+                      "direction": "outbound",
+                      "ip_addresses": [
+                        {
+                          "subnet_id": "${var.subnet_id}"
+                        },
+                        {
+                          "subnet_id": "${var.subnet_id}"
+                        }
+                      ],
+                      "name": "outbound-endpoint"
+                    }
+        argumentDocs:
+            create: '- Default is 10 minutes.'
+            created_at: '- The creation time.'
+            delete: '- Default is 10 minutes.'
+            domain_name: |-
+                - (Required, String, ForceNew) The domain name to forward queries for.
+                The API returns it with a trailing dot. Changing this creates a new rule.
+            endpoint_id: |-
+                - (Required, String, ForceNew) The ID of the outbound endpoint to which the rule belongs.
+                Changing this creates a new rule.
+            id: '- The rule ID.'
+            ip_addresses: '- (Required, Set of Strings) The IP addresses of the DNS servers to which queries are forwarded.'
+            name: |-
+                - (Required, String) The rule name. It can contain 1 to 64 characters.
+                Only letters, digits, underscores (_), hyphens (-) and periods (.) are allowed.
+            region: |-
+                - (Optional, String, ForceNew) The region in which to create the rule.
+                If omitted, the region argument of the provider is used. Changing this creates a new rule.
+            status: '- The rule status.'
+            update: '- Default is 10 minutes.'
+            updated_at: '- The last update time.'
+            vpc_ids: '- (Optional, Set of Strings) The IDs of the VPCs associated with the rule.'
         importStatements: []
     opentelekomcloud_dns_zone_v2:
         subCategory: Domain Name Service (DNS)
@@ -13940,7 +14134,8 @@ resources:
                         "${app}",
                         "${func_code}",
                         "${agency}",
-                        "${tags}"
+                        "${tags}",
+                        "${encrypted_user_data}"
                       ]
                     }
                   ]
@@ -14640,6 +14835,32 @@ resources:
                 security_group_id: var.secgroup_id
                 subnet_id: var.subnet_id
                 vpc_id: var.vpc_id
+            - name: dynamodb_instance
+              manifest: |-
+                {
+                  "availability_zone": "${var.availability_zone}",
+                  "datastore": [
+                    {
+                      "engine": "dynamodb",
+                      "storage_engine": "rocksDB",
+                      "version": "3.11"
+                    }
+                  ],
+                  "flavor": "${data.opentelekomcloud_gemini_flavors_v3.dynamodb.flavors[0].spec_code}",
+                  "name": "gemini_dynamodb_instance_1",
+                  "password": "${var.password}",
+                  "security_group_id": "${var.secgroup_id}",
+                  "subnet_id": "${var.subnet_id}",
+                  "volume_size": 100,
+                  "vpc_id": "${var.vpc_id}"
+                }
+              references:
+                availability_zone: var.availability_zone
+                flavor: data.opentelekomcloud_gemini_flavors_v3.dynamodb.flavors[0].spec_code
+                password: var.password
+                security_group_id: var.secgroup_id
+                subnet_id: var.subnet_id
+                vpc_id: var.vpc_id
             - name: instance_1
               manifest: |-
                 {
@@ -14702,14 +14923,15 @@ resources:
                 this parameter will create a new resource.
             datastore.engine: |-
                 - (Required, String, ForceNew) Specifies the compatible API. The value can be cassandra for a
-                GeminiDB Cassandra instance or influxdb for a GeminiDB Influx instance. Defaults to cassandra when the
+                GeminiDB Cassandra instance, influxdb for a GeminiDB Influx instance or dynamodb for a GeminiDB
+                DynamoDB-Compatible instance. Defaults to cassandra when the
                 datastore block is omitted. Changing this parameter will create a new resource.
             datastore.storage_engine: |-
                 - (Required, String, ForceNew) Specifies the storage engine. Only rocksDB is supported now,
-                for both compatible APIs. Changing this parameter will create a new resource.
+                for all compatible APIs. Changing this parameter will create a new resource.
             datastore.version: |-
                 - (Required, String, ForceNew) Specifies the database version. Use 3.11 for GeminiDB Cassandra and
-                1.7 for GeminiDB Influx. The versions actually available in your region can be queried with the
+                GeminiDB DynamoDB-Compatible, and 1.7 for GeminiDB Influx. The versions actually available in your region can be queried with the
                 opentelekomcloud_gemini_datastores_v3 data source. Defaults to 3.11 when the datastore block is omitted.
                 Changing this parameter will create a new resource.
             db_user_name: '- Indicates the default username.'
@@ -14721,18 +14943,20 @@ resources:
             flavor: |-
                 - (Required, String) Specifies the instance specifications, for example
                 geminidb.cassandra.xlarge.8 or geminidb.influxdb-geminifs.xlarge.4. The flavor must match the engine
-                selected in the datastore block. The available values can be queried with the
+                and the DB instance type selected in the datastore block. The available values can be queried with the
                 opentelekomcloud_gemini_flavors_v3 data source, for details see
                 DB Instance Specifications.
             id: '- Indicates the DB instance ID.'
             mode: |-
                 - Indicates the DB instance type. Cluster for GeminiDB Cassandra and CloudNativeCluster for
-                GeminiDB Influx.
+                GeminiDB Influx and GeminiDB DynamoDB-Compatible.
             name: |-
                 - (Required, String) Specifies the instance name, which can be the same as an existing instance name. The value
                 must be 4 to 64 characters in length and start with a letter. It is case-sensitive and can contain only letters,
                 digits, hyphens (-), and underscores (_).
-            node_num: '- (Optional, Int) Specifies the number of nodes, ranges from 3 to 200. Defaults to 3.'
+            node_num: |-
+                - (Optional, Int) Specifies the number of nodes. Defaults to 3. The value ranges from 3 to 200 for
+                GeminiDB Cassandra, from 2 to 9 for GeminiDB Influx and from 2 to 12 for GeminiDB DynamoDB-Compatible.
             nodes: '- Indicates the instance nodes information. Structure is documented below.'
             nodes.id: '- Indicates the node ID.'
             nodes.name: '- Indicates the node name.'
@@ -14759,8 +14983,8 @@ resources:
             tags: '- (Optional, Map) The key/value pairs to associate with the instance.'
             update: '- Default is 120 minutes.'
             volume_size: |-
-                - (Required, Int) Specifies the storage space in GB. The value must be a multiple of 10. For both
-                GeminiDB Cassandra and GeminiDB Influx DB instances, the minimum storage space is 100 GB, and the maximum storage
+                - (Required, Int) Specifies the storage space in GB. The value must be a multiple of 10. For all
+                GeminiDB DB instances, the minimum storage space is 100 GB, and the maximum storage
                 space is related to the instance performance specifications.
             vpc_id: '- (Required, String, ForceNew) Specifies the VPC ID. Changing this parameter will create a new resource.'
         importStatements: []
@@ -14819,7 +15043,7 @@ resources:
             value_range: '- The value range of the parameter.'
         importStatements: []
     opentelekomcloud_gpfs_access_rule_v3:
-        subCategory: Scalable File Service
+        subCategory: General Purpose File System (GPFS)
         description: Manages a GPFS (General Purpose File System) access rule resource within T-Cloud Public (formerly OpenTelekomCloud).
         name: opentelekomcloud_gpfs_access_rule_v3
         title: opentelekomcloud_gpfs_access_rule_v3
@@ -14854,6 +15078,49 @@ resources:
                 CIDR ranges in the source VPC. The service currently ignores this field; its value
                 is read back from the API.
                 Changing this will create a new resource.
+        importStatements: []
+    opentelekomcloud_gpfs_acl_v3:
+        subCategory: General Purpose File System (GPFS)
+        description: Manages the complete GPFS file-system ACL.
+        name: opentelekomcloud_gpfs_acl_v3
+        title: opentelekomcloud_gpfs_acl_v3
+        examples:
+            - name: example
+              manifest: |-
+                {
+                  "fs_name": "${var.file_system_name}",
+                  "statement": [
+                    {
+                      "action": "FullControl",
+                      "vpc_id": "${var.first_vpc_id}"
+                    },
+                    {
+                      "action": "Read",
+                      "vpc_id": "${var.second_vpc_id}"
+                    }
+                  ]
+                }
+              references:
+                fs_name: var.file_system_name
+                statement.vpc_id: var.second_vpc_id
+        argumentDocs:
+            action: '- (Optional, String) FullControl (read/write, default) or Read (read-only).'
+            effect: '- (Optional, String) Permission effect. Only Allow is supported and is the default.'
+            fs_name: '- (Required, String, ForceNew) Name of the file system.'
+            id: '- File-system name.'
+            sid: |-
+                - (Optional, String) Statement ID. When omitted, the value returned by the
+                service is retained.
+            statement: |-
+                - (Required, List) Complete desired ACL. Specify one statement per
+                VPC, with at least one statement and at most 20. The provider preserves
+                configuration order when the API returns statements in a different order.
+                To revoke every grant, destroy the ACL resource.
+            vpc_id: '- (Required, String) ID of the authorized VPC.'
+            vpc_source_ip: |-
+                - (Optional, List of Strings) Source IP addresses or CIDR ranges.
+                The API documents this field but does not currently support it. Do not rely
+                on it to restrict access. When omitted, the service-returned value is retained.
         importStatements: []
     opentelekomcloud_gpfs_file_system_v3:
         subCategory: General Purpose File System (GPFS)

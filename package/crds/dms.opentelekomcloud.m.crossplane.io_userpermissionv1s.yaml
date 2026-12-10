@@ -60,7 +60,9 @@ spec:
               forProvider:
                 properties:
                   instanceId:
-                    description: Indicates the ID of primary DMS instance.
+                    description: |-
+                      Indicates the ID of primary DMS instance.
+                      Changing this creates a new resource.
                     type: string
                   instanceRef:
                     description: Reference to a DedicatedInstanceV2 in dms to populate
@@ -147,6 +149,7 @@ spec:
                   policies:
                     description: |-
                       Indicates policy configuration for the topic.
+                      Changing this replaces the policies of the topic in place.
                       Supported fields:
                     items:
                       properties:
@@ -239,7 +242,9 @@ spec:
                       type: object
                     type: array
                   topicName:
-                    description: Indicates the name of a topic.
+                    description: |-
+                      Indicates the name of a topic.
+                      Changing this creates a new resource.
                     type: string
                   topicRef:
                     description: Reference to a TopicV2 in dms to populate topicName.
@@ -336,7 +341,9 @@ spec:
                   autoscaler.
                 properties:
                   instanceId:
-                    description: Indicates the ID of primary DMS instance.
+                    description: |-
+                      Indicates the ID of primary DMS instance.
+                      Changing this creates a new resource.
                     type: string
                   instanceRef:
                     description: Reference to a DedicatedInstanceV2 in dms to populate
@@ -423,6 +430,7 @@ spec:
                   policies:
                     description: |-
                       Indicates policy configuration for the topic.
+                      Changing this replaces the policies of the topic in place.
                       Supported fields:
                     items:
                       properties:
@@ -515,7 +523,9 @@ spec:
                       type: object
                     type: array
                   topicName:
-                    description: Indicates the name of a topic.
+                    description: |-
+                      Indicates the name of a topic.
+                      Changing this creates a new resource.
                     type: string
                   topicRef:
                     description: Reference to a TopicV2 in dms to populate topicName.
@@ -669,11 +679,14 @@ spec:
                   id:
                     type: string
                   instanceId:
-                    description: Indicates the ID of primary DMS instance.
+                    description: |-
+                      Indicates the ID of primary DMS instance.
+                      Changing this creates a new resource.
                     type: string
                   policies:
                     description: |-
                       Indicates policy configuration for the topic.
+                      Changing this replaces the policies of the topic in place.
                       Supported fields:
                     items:
                       properties:
@@ -690,7 +703,9 @@ spec:
                       type: object
                     type: array
                   topicName:
-                    description: Indicates the name of a topic.
+                    description: |-
+                      Indicates the name of a topic.
+                      Changing this creates a new resource.
                     type: string
                   topicType:
                     description: 'Indicates topic type. 0: common topic; 1: system

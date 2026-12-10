@@ -245,14 +245,38 @@ type FunctionV2InitParameters struct {
 
 	// Specifies the agency. This parameter is mandatory if the function needs to access other
 	// cloud services.
+	// +crossplane:generate:reference:type=github.com/opentelekomcloud/provider-opentelekomcloud/apis/namespaced/identity/v1alpha1.AgencyV3
+	// +crossplane:generate:reference:extractor=github.com/opentelekomcloud/provider-opentelekomcloud/config/common.ExtractAgencyName()
+	// +crossplane:generate:reference:refFieldName=AgencyRef
+	// +crossplane:generate:reference:selectorFieldName=AgencySelector
 	Agency *string `json:"agency,omitempty" tf:"agency,omitempty"`
+
+	// Reference to a AgencyV3 in identity to populate agency.
+	// +kubebuilder:validation:Optional
+	AgencyRef *v1.NamespacedReference `json:"agencyRef,omitempty" tf:"-"`
+
+	// Selector for a AgencyV3 in identity to populate agency.
+	// +kubebuilder:validation:Optional
+	AgencySelector *v1.NamespacedSelector `json:"agencySelector,omitempty" tf:"-"`
 
 	// Specifies the group to which the function belongs.
 	App *string `json:"app,omitempty" tf:"app,omitempty"`
 
 	// Specifies the execution agency enables you to obtain a token or an AK/SK for
 	// accessing other cloud services.
+	// +crossplane:generate:reference:type=github.com/opentelekomcloud/provider-opentelekomcloud/apis/namespaced/identity/v1alpha1.AgencyV3
+	// +crossplane:generate:reference:extractor=github.com/opentelekomcloud/provider-opentelekomcloud/config/common.ExtractAgencyName()
+	// +crossplane:generate:reference:refFieldName=AppAgencyRef
+	// +crossplane:generate:reference:selectorFieldName=AppAgencySelector
 	AppAgency *string `json:"appAgency,omitempty" tf:"app_agency,omitempty"`
+
+	// Reference to a AgencyV3 in identity to populate appAgency.
+	// +kubebuilder:validation:Optional
+	AppAgencyRef *v1.NamespacedReference `json:"appAgencyRef,omitempty" tf:"-"`
+
+	// Selector for a AgencyV3 in identity to populate appAgency.
+	// +kubebuilder:validation:Optional
+	AppAgencySelector *v1.NamespacedSelector `json:"appAgencySelector,omitempty" tf:"-"`
 
 	// Specifies the name of a function file.
 	// Required if the code_type is set to jar or zip.
@@ -280,8 +304,20 @@ type FunctionV2InitParameters struct {
 	DNSList *string `json:"dnsList,omitempty" tf:"dns_list,omitempty"`
 
 	// Specifies the ID list of the dependencies.
+	// +crossplane:generate:reference:type=github.com/opentelekomcloud/provider-opentelekomcloud/apis/namespaced/fgs/v1alpha1.DependencyVersionV2
+	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath("version_id",true)
+	// +crossplane:generate:reference:refFieldName=DependencyRefs
+	// +crossplane:generate:reference:selectorFieldName=DependencySelector
 	// +listType=set
 	DependList []*string `json:"dependList,omitempty" tf:"depend_list,omitempty"`
+
+	// References to DependencyVersionV2 in fgs to populate dependList.
+	// +kubebuilder:validation:Optional
+	DependencyRefs []v1.NamespacedReference `json:"dependencyRefs,omitempty" tf:"-"`
+
+	// Selector for a list of DependencyVersionV2 in fgs to populate dependList.
+	// +kubebuilder:validation:Optional
+	DependencySelector *v1.NamespacedSelector `json:"dependencySelector,omitempty" tf:"-"`
 
 	// Specifies the description of the function.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
@@ -347,12 +383,34 @@ type FunctionV2InitParameters struct {
 	InitializerTimeout *float64 `json:"initializerTimeout,omitempty" tf:"initializer_timeout,omitempty"`
 
 	// Specifies the ID of the LTS log group.
+	// +crossplane:generate:reference:type=github.com/opentelekomcloud/provider-opentelekomcloud/apis/namespaced/lts/v1alpha1.GroupV2
+	// +crossplane:generate:reference:refFieldName=LogGroupRef
+	// +crossplane:generate:reference:selectorFieldName=LogGroupSelector
 	LogGroupID *string `json:"logGroupId,omitempty" tf:"log_group_id,omitempty"`
 
 	// Specifies the name of the LTS log group.
 	LogGroupName *string `json:"logGroupName,omitempty" tf:"log_group_name,omitempty"`
 
+	// Reference to a GroupV2 in lts to populate logGroupId.
+	// +kubebuilder:validation:Optional
+	LogGroupRef *v1.NamespacedReference `json:"logGroupRef,omitempty" tf:"-"`
+
+	// Selector for a GroupV2 in lts to populate logGroupId.
+	// +kubebuilder:validation:Optional
+	LogGroupSelector *v1.NamespacedSelector `json:"logGroupSelector,omitempty" tf:"-"`
+
+	// Reference to a StreamV2 in lts to populate logTopicId.
+	// +kubebuilder:validation:Optional
+	LogStreamRef *v1.NamespacedReference `json:"logStreamRef,omitempty" tf:"-"`
+
+	// Selector for a StreamV2 in lts to populate logTopicId.
+	// +kubebuilder:validation:Optional
+	LogStreamSelector *v1.NamespacedSelector `json:"logStreamSelector,omitempty" tf:"-"`
+
 	// Specifies the ID of the LTS log stream.
+	// +crossplane:generate:reference:type=github.com/opentelekomcloud/provider-opentelekomcloud/apis/namespaced/lts/v1alpha1.StreamV2
+	// +crossplane:generate:reference:refFieldName=LogStreamRef
+	// +crossplane:generate:reference:selectorFieldName=LogStreamSelector
 	LogTopicID *string `json:"logTopicId,omitempty" tf:"log_topic_id,omitempty"`
 
 	// Specifies the name of the LTS stream.
@@ -387,6 +445,10 @@ type FunctionV2InitParameters struct {
 	NetworkController []NetworkControllerInitParameters `json:"networkController,omitempty" tf:"network_controller,omitempty"`
 
 	// Specifies the network ID of subnet.
+	// +crossplane:generate:reference:type=github.com/opentelekomcloud/provider-opentelekomcloud/apis/namespaced/vpc/v1alpha1.SubnetV1
+	// +crossplane:generate:reference:extractor=github.com/opentelekomcloud/provider-opentelekomcloud/config/common.ExtractNetworkID()
+	// +crossplane:generate:reference:refFieldName=SubnetRef
+	// +crossplane:generate:reference:selectorFieldName=SubnetSelector
 	NetworkID *string `json:"networkId,omitempty" tf:"network_id,omitempty"`
 
 	// Specifies the VPC cidr blocks used in the function code to detect whether it
@@ -422,6 +484,14 @@ type FunctionV2InitParameters struct {
 	// not trigger a FunctionGraph code update.
 	SourceCodeHash *string `json:"sourceCodeHash,omitempty" tf:"source_code_hash,omitempty"`
 
+	// Reference to a SubnetV1 in vpc to populate networkId.
+	// +kubebuilder:validation:Optional
+	SubnetRef *v1.NamespacedReference `json:"subnetRef,omitempty" tf:"-"`
+
+	// Selector for a SubnetV1 in vpc to populate networkId.
+	// +kubebuilder:validation:Optional
+	SubnetSelector *v1.NamespacedSelector `json:"subnetSelector,omitempty" tf:"-"`
+
 	// Specifies the key/value pairs to associate with the function.
 	// +mapType=granular
 	Tags map[string]*string `json:"tags,omitempty" tf:"tags,omitempty"`
@@ -434,7 +504,18 @@ type FunctionV2InitParameters struct {
 	UserData *string `json:"userData,omitempty" tf:"user_data,omitempty"`
 
 	// Specifies the ID of VPC.
+	// +crossplane:generate:reference:type=github.com/opentelekomcloud/provider-opentelekomcloud/apis/namespaced/vpc/v1alpha1.VpcV1
+	// +crossplane:generate:reference:refFieldName=VPCRef
+	// +crossplane:generate:reference:selectorFieldName=VPCSelector
 	VPCID *string `json:"vpcId,omitempty" tf:"vpc_id,omitempty"`
+
+	// Reference to a VpcV1 in vpc to populate vpcId.
+	// +kubebuilder:validation:Optional
+	VPCRef *v1.NamespacedReference `json:"vpcRef,omitempty" tf:"-"`
+
+	// Selector for a VpcV1 in vpc to populate vpcId.
+	// +kubebuilder:validation:Optional
+	VPCSelector *v1.NamespacedSelector `json:"vpcSelector,omitempty" tf:"-"`
 
 	// Specifies the versions management of the function.
 	// The versions structure is documented below.
@@ -668,8 +749,20 @@ type FunctionV2Parameters struct {
 
 	// Specifies the agency. This parameter is mandatory if the function needs to access other
 	// cloud services.
+	// +crossplane:generate:reference:type=github.com/opentelekomcloud/provider-opentelekomcloud/apis/namespaced/identity/v1alpha1.AgencyV3
+	// +crossplane:generate:reference:extractor=github.com/opentelekomcloud/provider-opentelekomcloud/config/common.ExtractAgencyName()
+	// +crossplane:generate:reference:refFieldName=AgencyRef
+	// +crossplane:generate:reference:selectorFieldName=AgencySelector
 	// +kubebuilder:validation:Optional
 	Agency *string `json:"agency,omitempty" tf:"agency,omitempty"`
+
+	// Reference to a AgencyV3 in identity to populate agency.
+	// +kubebuilder:validation:Optional
+	AgencyRef *v1.NamespacedReference `json:"agencyRef,omitempty" tf:"-"`
+
+	// Selector for a AgencyV3 in identity to populate agency.
+	// +kubebuilder:validation:Optional
+	AgencySelector *v1.NamespacedSelector `json:"agencySelector,omitempty" tf:"-"`
 
 	// Specifies the group to which the function belongs.
 	// +kubebuilder:validation:Optional
@@ -677,8 +770,20 @@ type FunctionV2Parameters struct {
 
 	// Specifies the execution agency enables you to obtain a token or an AK/SK for
 	// accessing other cloud services.
+	// +crossplane:generate:reference:type=github.com/opentelekomcloud/provider-opentelekomcloud/apis/namespaced/identity/v1alpha1.AgencyV3
+	// +crossplane:generate:reference:extractor=github.com/opentelekomcloud/provider-opentelekomcloud/config/common.ExtractAgencyName()
+	// +crossplane:generate:reference:refFieldName=AppAgencyRef
+	// +crossplane:generate:reference:selectorFieldName=AppAgencySelector
 	// +kubebuilder:validation:Optional
 	AppAgency *string `json:"appAgency,omitempty" tf:"app_agency,omitempty"`
+
+	// Reference to a AgencyV3 in identity to populate appAgency.
+	// +kubebuilder:validation:Optional
+	AppAgencyRef *v1.NamespacedReference `json:"appAgencyRef,omitempty" tf:"-"`
+
+	// Selector for a AgencyV3 in identity to populate appAgency.
+	// +kubebuilder:validation:Optional
+	AppAgencySelector *v1.NamespacedSelector `json:"appAgencySelector,omitempty" tf:"-"`
 
 	// Specifies the name of a function file.
 	// Required if the code_type is set to jar or zip.
@@ -712,9 +817,21 @@ type FunctionV2Parameters struct {
 	DNSList *string `json:"dnsList,omitempty" tf:"dns_list,omitempty"`
 
 	// Specifies the ID list of the dependencies.
+	// +crossplane:generate:reference:type=github.com/opentelekomcloud/provider-opentelekomcloud/apis/namespaced/fgs/v1alpha1.DependencyVersionV2
+	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath("version_id",true)
+	// +crossplane:generate:reference:refFieldName=DependencyRefs
+	// +crossplane:generate:reference:selectorFieldName=DependencySelector
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	DependList []*string `json:"dependList,omitempty" tf:"depend_list,omitempty"`
+
+	// References to DependencyVersionV2 in fgs to populate dependList.
+	// +kubebuilder:validation:Optional
+	DependencyRefs []v1.NamespacedReference `json:"dependencyRefs,omitempty" tf:"-"`
+
+	// Selector for a list of DependencyVersionV2 in fgs to populate dependList.
+	// +kubebuilder:validation:Optional
+	DependencySelector *v1.NamespacedSelector `json:"dependencySelector,omitempty" tf:"-"`
 
 	// Specifies the description of the function.
 	// +kubebuilder:validation:Optional
@@ -796,6 +913,9 @@ type FunctionV2Parameters struct {
 	InitializerTimeout *float64 `json:"initializerTimeout,omitempty" tf:"initializer_timeout,omitempty"`
 
 	// Specifies the ID of the LTS log group.
+	// +crossplane:generate:reference:type=github.com/opentelekomcloud/provider-opentelekomcloud/apis/namespaced/lts/v1alpha1.GroupV2
+	// +crossplane:generate:reference:refFieldName=LogGroupRef
+	// +crossplane:generate:reference:selectorFieldName=LogGroupSelector
 	// +kubebuilder:validation:Optional
 	LogGroupID *string `json:"logGroupId,omitempty" tf:"log_group_id,omitempty"`
 
@@ -803,7 +923,26 @@ type FunctionV2Parameters struct {
 	// +kubebuilder:validation:Optional
 	LogGroupName *string `json:"logGroupName,omitempty" tf:"log_group_name,omitempty"`
 
+	// Reference to a GroupV2 in lts to populate logGroupId.
+	// +kubebuilder:validation:Optional
+	LogGroupRef *v1.NamespacedReference `json:"logGroupRef,omitempty" tf:"-"`
+
+	// Selector for a GroupV2 in lts to populate logGroupId.
+	// +kubebuilder:validation:Optional
+	LogGroupSelector *v1.NamespacedSelector `json:"logGroupSelector,omitempty" tf:"-"`
+
+	// Reference to a StreamV2 in lts to populate logTopicId.
+	// +kubebuilder:validation:Optional
+	LogStreamRef *v1.NamespacedReference `json:"logStreamRef,omitempty" tf:"-"`
+
+	// Selector for a StreamV2 in lts to populate logTopicId.
+	// +kubebuilder:validation:Optional
+	LogStreamSelector *v1.NamespacedSelector `json:"logStreamSelector,omitempty" tf:"-"`
+
 	// Specifies the ID of the LTS log stream.
+	// +crossplane:generate:reference:type=github.com/opentelekomcloud/provider-opentelekomcloud/apis/namespaced/lts/v1alpha1.StreamV2
+	// +crossplane:generate:reference:refFieldName=LogStreamRef
+	// +crossplane:generate:reference:selectorFieldName=LogStreamSelector
 	// +kubebuilder:validation:Optional
 	LogTopicID *string `json:"logTopicId,omitempty" tf:"log_topic_id,omitempty"`
 
@@ -847,6 +986,10 @@ type FunctionV2Parameters struct {
 	NetworkController []NetworkControllerParameters `json:"networkController,omitempty" tf:"network_controller,omitempty"`
 
 	// Specifies the network ID of subnet.
+	// +crossplane:generate:reference:type=github.com/opentelekomcloud/provider-opentelekomcloud/apis/namespaced/vpc/v1alpha1.SubnetV1
+	// +crossplane:generate:reference:extractor=github.com/opentelekomcloud/provider-opentelekomcloud/config/common.ExtractNetworkID()
+	// +crossplane:generate:reference:refFieldName=SubnetRef
+	// +crossplane:generate:reference:selectorFieldName=SubnetSelector
 	// +kubebuilder:validation:Optional
 	NetworkID *string `json:"networkId,omitempty" tf:"network_id,omitempty"`
 
@@ -891,6 +1034,14 @@ type FunctionV2Parameters struct {
 	// +kubebuilder:validation:Optional
 	SourceCodeHash *string `json:"sourceCodeHash,omitempty" tf:"source_code_hash,omitempty"`
 
+	// Reference to a SubnetV1 in vpc to populate networkId.
+	// +kubebuilder:validation:Optional
+	SubnetRef *v1.NamespacedReference `json:"subnetRef,omitempty" tf:"-"`
+
+	// Selector for a SubnetV1 in vpc to populate networkId.
+	// +kubebuilder:validation:Optional
+	SubnetSelector *v1.NamespacedSelector `json:"subnetSelector,omitempty" tf:"-"`
+
 	// Specifies the key/value pairs to associate with the function.
 	// +kubebuilder:validation:Optional
 	// +mapType=granular
@@ -906,8 +1057,19 @@ type FunctionV2Parameters struct {
 	UserData *string `json:"userData,omitempty" tf:"user_data,omitempty"`
 
 	// Specifies the ID of VPC.
+	// +crossplane:generate:reference:type=github.com/opentelekomcloud/provider-opentelekomcloud/apis/namespaced/vpc/v1alpha1.VpcV1
+	// +crossplane:generate:reference:refFieldName=VPCRef
+	// +crossplane:generate:reference:selectorFieldName=VPCSelector
 	// +kubebuilder:validation:Optional
 	VPCID *string `json:"vpcId,omitempty" tf:"vpc_id,omitempty"`
+
+	// Reference to a VpcV1 in vpc to populate vpcId.
+	// +kubebuilder:validation:Optional
+	VPCRef *v1.NamespacedReference `json:"vpcRef,omitempty" tf:"-"`
+
+	// Selector for a VpcV1 in vpc to populate vpcId.
+	// +kubebuilder:validation:Optional
+	VPCSelector *v1.NamespacedSelector `json:"vpcSelector,omitempty" tf:"-"`
 
 	// Specifies the versions management of the function.
 	// The versions structure is documented below.
@@ -1046,10 +1208,21 @@ type TacticsConfigParameters struct {
 type TriggerAccessVpcsInitParameters struct {
 
 	// Specifies the ID of VPC.
+	// +crossplane:generate:reference:type=github.com/opentelekomcloud/provider-opentelekomcloud/apis/namespaced/vpc/v1alpha1.VpcV1
+	// +crossplane:generate:reference:refFieldName=VPCRef
+	// +crossplane:generate:reference:selectorFieldName=VPCSelector
 	VPCID *string `json:"vpcId,omitempty" tf:"vpc_id,omitempty"`
 
 	// Specifies the name of the VPC that can trigger the function.
 	VPCName *string `json:"vpcName,omitempty" tf:"vpc_name,omitempty"`
+
+	// Reference to a VpcV1 in vpc to populate vpcId.
+	// +kubebuilder:validation:Optional
+	VPCRef *v1.NamespacedReference `json:"vpcRef,omitempty" tf:"-"`
+
+	// Selector for a VpcV1 in vpc to populate vpcId.
+	// +kubebuilder:validation:Optional
+	VPCSelector *v1.NamespacedSelector `json:"vpcSelector,omitempty" tf:"-"`
 }
 
 type TriggerAccessVpcsObservation struct {
@@ -1064,12 +1237,23 @@ type TriggerAccessVpcsObservation struct {
 type TriggerAccessVpcsParameters struct {
 
 	// Specifies the ID of VPC.
+	// +crossplane:generate:reference:type=github.com/opentelekomcloud/provider-opentelekomcloud/apis/namespaced/vpc/v1alpha1.VpcV1
+	// +crossplane:generate:reference:refFieldName=VPCRef
+	// +crossplane:generate:reference:selectorFieldName=VPCSelector
 	// +kubebuilder:validation:Optional
 	VPCID *string `json:"vpcId,omitempty" tf:"vpc_id,omitempty"`
 
 	// Specifies the name of the VPC that can trigger the function.
 	// +kubebuilder:validation:Optional
 	VPCName *string `json:"vpcName,omitempty" tf:"vpc_name,omitempty"`
+
+	// Reference to a VpcV1 in vpc to populate vpcId.
+	// +kubebuilder:validation:Optional
+	VPCRef *v1.NamespacedReference `json:"vpcRef,omitempty" tf:"-"`
+
+	// Selector for a VpcV1 in vpc to populate vpcId.
+	// +kubebuilder:validation:Optional
+	VPCSelector *v1.NamespacedSelector `json:"vpcSelector,omitempty" tf:"-"`
 }
 
 type VersionsInitParameters struct {

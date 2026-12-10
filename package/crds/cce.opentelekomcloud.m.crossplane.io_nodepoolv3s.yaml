@@ -353,6 +353,76 @@ spec:
                       ConfigMap of the Docker data disk.
                       Changing this parameter will create a new node.
                     type: string
+                  extensionScaleGroups:
+                    description: |-
+                      Configuration of additional scaling groups whose node flavor or
+                      availability zone differs from the default node template.
+                    items:
+                      properties:
+                        metadata:
+                          description: Basic information about the extended scaling
+                            group.
+                          items:
+                            properties:
+                              name:
+                                description: Node Pool Name.
+                                type: string
+                            type: object
+                          type: array
+                        spec:
+                          description: Configuration that differs from the default
+                            scaling group.
+                          items:
+                            properties:
+                              autoscaling:
+                                description: Autoscaling configuration for the extended
+                                  scaling group.
+                                items:
+                                  properties:
+                                    enable:
+                                      description: Whether autoscaling is enabled
+                                        for this scaling group.
+                                      type: boolean
+                                    extensionPriority:
+                                      description: Scaling group priority. A larger
+                                        value indicates a higher priority.
+                                      type: number
+                                    maxNodeCount:
+                                      description: Maximum number of nodes allowed
+                                        if auto scaling is enabled.
+                                      type: number
+                                    minNodeCount:
+                                      description: Minimum number of nodes allowed
+                                        if auto scaling is enabled.
+                                      type: number
+                                  type: object
+                                type: array
+                              az:
+                                description: Availability zone. If omitted, the default
+                                  scaling group availability zone is used.
+                                type: string
+                              capacityReservationSpecification:
+                                description: Capacity reservation configuration.
+                                items:
+                                  properties:
+                                    id:
+                                      description: ID of the private pool. This is
+                                        required when preference is targeted.
+                                      type: string
+                                    preference:
+                                      description: Capacity reservation preference.
+                                        Supported values are none and targeted.
+                                      type: string
+                                  type: object
+                                type: array
+                              flavor:
+                                description: Specifies the flavor id. Changing this
+                                  parameter will create a new resource.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
                   flavor:
                     description: Specifies the flavor id. Changing this parameter
                       will create a new resource.
@@ -1071,6 +1141,76 @@ spec:
                       ConfigMap of the Docker data disk.
                       Changing this parameter will create a new node.
                     type: string
+                  extensionScaleGroups:
+                    description: |-
+                      Configuration of additional scaling groups whose node flavor or
+                      availability zone differs from the default node template.
+                    items:
+                      properties:
+                        metadata:
+                          description: Basic information about the extended scaling
+                            group.
+                          items:
+                            properties:
+                              name:
+                                description: Node Pool Name.
+                                type: string
+                            type: object
+                          type: array
+                        spec:
+                          description: Configuration that differs from the default
+                            scaling group.
+                          items:
+                            properties:
+                              autoscaling:
+                                description: Autoscaling configuration for the extended
+                                  scaling group.
+                                items:
+                                  properties:
+                                    enable:
+                                      description: Whether autoscaling is enabled
+                                        for this scaling group.
+                                      type: boolean
+                                    extensionPriority:
+                                      description: Scaling group priority. A larger
+                                        value indicates a higher priority.
+                                      type: number
+                                    maxNodeCount:
+                                      description: Maximum number of nodes allowed
+                                        if auto scaling is enabled.
+                                      type: number
+                                    minNodeCount:
+                                      description: Minimum number of nodes allowed
+                                        if auto scaling is enabled.
+                                      type: number
+                                  type: object
+                                type: array
+                              az:
+                                description: Availability zone. If omitted, the default
+                                  scaling group availability zone is used.
+                                type: string
+                              capacityReservationSpecification:
+                                description: Capacity reservation configuration.
+                                items:
+                                  properties:
+                                    id:
+                                      description: ID of the private pool. This is
+                                        required when preference is targeted.
+                                      type: string
+                                    preference:
+                                      description: Capacity reservation preference.
+                                        Supported values are none and targeted.
+                                      type: string
+                                  type: object
+                                type: array
+                              flavor:
+                                description: Specifies the flavor id. Changing this
+                                  parameter will create a new resource.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
                   flavor:
                     description: Specifies the flavor id. Changing this parameter
                       will create a new resource.
@@ -1620,6 +1760,80 @@ spec:
                       ConfigMap of the Docker data disk.
                       Changing this parameter will create a new node.
                     type: string
+                  extensionScaleGroups:
+                    description: |-
+                      Configuration of additional scaling groups whose node flavor or
+                      availability zone differs from the default node template.
+                    items:
+                      properties:
+                        metadata:
+                          description: Basic information about the extended scaling
+                            group.
+                          items:
+                            properties:
+                              name:
+                                description: Node Pool Name.
+                                type: string
+                              uid:
+                                description: (Computed, String) Server-generated ID
+                                  of the extended scaling group.
+                                type: string
+                            type: object
+                          type: array
+                        spec:
+                          description: Configuration that differs from the default
+                            scaling group.
+                          items:
+                            properties:
+                              autoscaling:
+                                description: Autoscaling configuration for the extended
+                                  scaling group.
+                                items:
+                                  properties:
+                                    enable:
+                                      description: Whether autoscaling is enabled
+                                        for this scaling group.
+                                      type: boolean
+                                    extensionPriority:
+                                      description: Scaling group priority. A larger
+                                        value indicates a higher priority.
+                                      type: number
+                                    maxNodeCount:
+                                      description: Maximum number of nodes allowed
+                                        if auto scaling is enabled.
+                                      type: number
+                                    minNodeCount:
+                                      description: Minimum number of nodes allowed
+                                        if auto scaling is enabled.
+                                      type: number
+                                  type: object
+                                type: array
+                              az:
+                                description: Availability zone. If omitted, the default
+                                  scaling group availability zone is used.
+                                type: string
+                              capacityReservationSpecification:
+                                description: Capacity reservation configuration.
+                                items:
+                                  properties:
+                                    id:
+                                      description: ID of the private pool. This is
+                                        required when preference is targeted.
+                                      type: string
+                                    preference:
+                                      description: Capacity reservation preference.
+                                        Supported values are none and targeted.
+                                      type: string
+                                  type: object
+                                type: array
+                              flavor:
+                                description: Specifies the flavor id. Changing this
+                                  parameter will create a new resource.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
                   flavor:
                     description: Specifies the flavor id. Changing this parameter
                       will create a new resource.
@@ -1634,7 +1848,8 @@ spec:
                       For existing and imported node pools, an omitted argument preserves the API-reported type.
                     type: string
                   id:
-                    description: Specifies a resource ID in UUID format.
+                    description: ID of the private pool. This is required when preference
+                      is targeted.
                     type: string
                   initialNodeCount:
                     description: Initial number of expected nodes in the node pool.

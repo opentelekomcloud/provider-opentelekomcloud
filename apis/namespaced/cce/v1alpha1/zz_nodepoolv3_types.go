@@ -14,6 +14,135 @@ import (
 	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
 )
 
+type AutoscalingInitParameters struct {
+
+	// Whether autoscaling is enabled for this scaling group.
+	Enable *bool `json:"enable,omitempty" tf:"enable,omitempty"`
+
+	// Scaling group priority. A larger value indicates a higher priority.
+	ExtensionPriority *float64 `json:"extensionPriority,omitempty" tf:"extension_priority,omitempty"`
+
+	// Maximum number of nodes allowed if auto scaling is enabled.
+	MaxNodeCount *float64 `json:"maxNodeCount,omitempty" tf:"max_node_count,omitempty"`
+
+	// Minimum number of nodes allowed if auto scaling is enabled.
+	MinNodeCount *float64 `json:"minNodeCount,omitempty" tf:"min_node_count,omitempty"`
+}
+
+type AutoscalingObservation struct {
+
+	// Whether autoscaling is enabled for this scaling group.
+	Enable *bool `json:"enable,omitempty" tf:"enable,omitempty"`
+
+	// Scaling group priority. A larger value indicates a higher priority.
+	ExtensionPriority *float64 `json:"extensionPriority,omitempty" tf:"extension_priority,omitempty"`
+
+	// Maximum number of nodes allowed if auto scaling is enabled.
+	MaxNodeCount *float64 `json:"maxNodeCount,omitempty" tf:"max_node_count,omitempty"`
+
+	// Minimum number of nodes allowed if auto scaling is enabled.
+	MinNodeCount *float64 `json:"minNodeCount,omitempty" tf:"min_node_count,omitempty"`
+}
+
+type AutoscalingParameters struct {
+
+	// Whether autoscaling is enabled for this scaling group.
+	// +kubebuilder:validation:Optional
+	Enable *bool `json:"enable,omitempty" tf:"enable,omitempty"`
+
+	// Scaling group priority. A larger value indicates a higher priority.
+	// +kubebuilder:validation:Optional
+	ExtensionPriority *float64 `json:"extensionPriority,omitempty" tf:"extension_priority,omitempty"`
+
+	// Maximum number of nodes allowed if auto scaling is enabled.
+	// +kubebuilder:validation:Optional
+	MaxNodeCount *float64 `json:"maxNodeCount,omitempty" tf:"max_node_count,omitempty"`
+
+	// Minimum number of nodes allowed if auto scaling is enabled.
+	// +kubebuilder:validation:Optional
+	MinNodeCount *float64 `json:"minNodeCount,omitempty" tf:"min_node_count,omitempty"`
+}
+
+type CapacityReservationSpecificationInitParameters struct {
+
+	// ID of the private pool. This is required when preference is targeted.
+	ID *string `json:"id,omitempty" tf:"id,omitempty"`
+
+	// Capacity reservation preference. Supported values are none and targeted.
+	Preference *string `json:"preference,omitempty" tf:"preference,omitempty"`
+}
+
+type CapacityReservationSpecificationObservation struct {
+
+	// ID of the private pool. This is required when preference is targeted.
+	ID *string `json:"id,omitempty" tf:"id,omitempty"`
+
+	// Capacity reservation preference. Supported values are none and targeted.
+	Preference *string `json:"preference,omitempty" tf:"preference,omitempty"`
+}
+
+type CapacityReservationSpecificationParameters struct {
+
+	// ID of the private pool. This is required when preference is targeted.
+	// +kubebuilder:validation:Optional
+	ID *string `json:"id,omitempty" tf:"id,omitempty"`
+
+	// Capacity reservation preference. Supported values are none and targeted.
+	// +kubebuilder:validation:Optional
+	Preference *string `json:"preference,omitempty" tf:"preference,omitempty"`
+}
+
+type ExtensionScaleGroupsInitParameters struct {
+
+	// Basic information about the extended scaling group.
+	Metadata []MetadataInitParameters `json:"metadata,omitempty" tf:"metadata,omitempty"`
+
+	// Configuration that differs from the default scaling group.
+	Spec []SpecInitParameters `json:"spec,omitempty" tf:"spec,omitempty"`
+}
+
+type ExtensionScaleGroupsObservation struct {
+
+	// Basic information about the extended scaling group.
+	Metadata []MetadataObservation `json:"metadata,omitempty" tf:"metadata,omitempty"`
+
+	// Configuration that differs from the default scaling group.
+	Spec []SpecObservation `json:"spec,omitempty" tf:"spec,omitempty"`
+}
+
+type ExtensionScaleGroupsParameters struct {
+
+	// Basic information about the extended scaling group.
+	// +kubebuilder:validation:Optional
+	Metadata []MetadataParameters `json:"metadata,omitempty" tf:"metadata,omitempty"`
+
+	// Configuration that differs from the default scaling group.
+	// +kubebuilder:validation:Optional
+	Spec []SpecParameters `json:"spec,omitempty" tf:"spec,omitempty"`
+}
+
+type MetadataInitParameters struct {
+
+	// Node Pool Name.
+	Name *string `json:"name,omitempty" tf:"name,omitempty"`
+}
+
+type MetadataObservation struct {
+
+	// Node Pool Name.
+	Name *string `json:"name,omitempty" tf:"name,omitempty"`
+
+	// (Computed, String) Server-generated ID of the extended scaling group.
+	UID *string `json:"uid,omitempty" tf:"uid,omitempty"`
+}
+
+type MetadataParameters struct {
+
+	// Node Pool Name.
+	// +kubebuilder:validation:Optional
+	Name *string `json:"name" tf:"name,omitempty"`
+}
+
 type NodePoolV3DataVolumesInitParameters struct {
 
 	// Disk expansion parameters.
@@ -148,6 +277,10 @@ type NodePoolV3InitParameters struct {
 	// ConfigMap of the Docker data disk.
 	// Changing this parameter will create a new node.
 	DockerLvmConfigOverride *string `json:"dockerLvmConfigOverride,omitempty" tf:"docker_lvm_config_override,omitempty"`
+
+	// Configuration of additional scaling groups whose node flavor or
+	// availability zone differs from the default node template.
+	ExtensionScaleGroups []ExtensionScaleGroupsInitParameters `json:"extensionScaleGroups,omitempty" tf:"extension_scale_groups,omitempty"`
 
 	// Specifies the flavor id. Changing this parameter will create a new resource.
 	Flavor *string `json:"flavor,omitempty" tf:"flavor,omitempty"`
@@ -287,6 +420,10 @@ type NodePoolV3Observation struct {
 	// Changing this parameter will create a new node.
 	DockerLvmConfigOverride *string `json:"dockerLvmConfigOverride,omitempty" tf:"docker_lvm_config_override,omitempty"`
 
+	// Configuration of additional scaling groups whose node flavor or
+	// availability zone differs from the default node template.
+	ExtensionScaleGroups []ExtensionScaleGroupsObservation `json:"extensionScaleGroups,omitempty" tf:"extension_scale_groups,omitempty"`
+
 	// Specifies the flavor id. Changing this parameter will create a new resource.
 	Flavor *string `json:"flavor,omitempty" tf:"flavor,omitempty"`
 
@@ -298,7 +435,7 @@ type NodePoolV3Observation struct {
 	// For existing and imported node pools, an omitted argument preserves the API-reported type.
 	HostnameConfigType *string `json:"hostnameConfigType,omitempty" tf:"hostname_config_type,omitempty"`
 
-	// Specifies a resource ID in UUID format.
+	// ID of the private pool. This is required when preference is targeted.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
 	// Initial number of expected nodes in the node pool.
@@ -431,6 +568,11 @@ type NodePoolV3Parameters struct {
 	// Changing this parameter will create a new node.
 	// +kubebuilder:validation:Optional
 	DockerLvmConfigOverride *string `json:"dockerLvmConfigOverride,omitempty" tf:"docker_lvm_config_override,omitempty"`
+
+	// Configuration of additional scaling groups whose node flavor or
+	// availability zone differs from the default node template.
+	// +kubebuilder:validation:Optional
+	ExtensionScaleGroups []ExtensionScaleGroupsParameters `json:"extensionScaleGroups,omitempty" tf:"extension_scale_groups,omitempty"`
 
 	// Specifies the flavor id. Changing this parameter will create a new resource.
 	// +kubebuilder:validation:Optional
@@ -697,6 +839,55 @@ type NodePoolV3TaintsParameters struct {
 	// A value must start with a letter or digit and can contain a maximum of 63 characters, including letters, digits, hyphens (-), underscores (_), and periods (.).
 	// +kubebuilder:validation:Optional
 	Value *string `json:"value" tf:"value,omitempty"`
+}
+
+type SpecInitParameters struct {
+
+	// Autoscaling configuration for the extended scaling group.
+	Autoscaling []AutoscalingInitParameters `json:"autoscaling,omitempty" tf:"autoscaling,omitempty"`
+
+	// Availability zone. If omitted, the default scaling group availability zone is used.
+	Az *string `json:"az,omitempty" tf:"az,omitempty"`
+
+	// Capacity reservation configuration.
+	CapacityReservationSpecification []CapacityReservationSpecificationInitParameters `json:"capacityReservationSpecification,omitempty" tf:"capacity_reservation_specification,omitempty"`
+
+	// Specifies the flavor id. Changing this parameter will create a new resource.
+	Flavor *string `json:"flavor,omitempty" tf:"flavor,omitempty"`
+}
+
+type SpecObservation struct {
+
+	// Autoscaling configuration for the extended scaling group.
+	Autoscaling []AutoscalingObservation `json:"autoscaling,omitempty" tf:"autoscaling,omitempty"`
+
+	// Availability zone. If omitted, the default scaling group availability zone is used.
+	Az *string `json:"az,omitempty" tf:"az,omitempty"`
+
+	// Capacity reservation configuration.
+	CapacityReservationSpecification []CapacityReservationSpecificationObservation `json:"capacityReservationSpecification,omitempty" tf:"capacity_reservation_specification,omitempty"`
+
+	// Specifies the flavor id. Changing this parameter will create a new resource.
+	Flavor *string `json:"flavor,omitempty" tf:"flavor,omitempty"`
+}
+
+type SpecParameters struct {
+
+	// Autoscaling configuration for the extended scaling group.
+	// +kubebuilder:validation:Optional
+	Autoscaling []AutoscalingParameters `json:"autoscaling,omitempty" tf:"autoscaling,omitempty"`
+
+	// Availability zone. If omitted, the default scaling group availability zone is used.
+	// +kubebuilder:validation:Optional
+	Az *string `json:"az,omitempty" tf:"az,omitempty"`
+
+	// Capacity reservation configuration.
+	// +kubebuilder:validation:Optional
+	CapacityReservationSpecification []CapacityReservationSpecificationParameters `json:"capacityReservationSpecification,omitempty" tf:"capacity_reservation_specification,omitempty"`
+
+	// Specifies the flavor id. Changing this parameter will create a new resource.
+	// +kubebuilder:validation:Optional
+	Flavor *string `json:"flavor,omitempty" tf:"flavor,omitempty"`
 }
 
 // NodePoolV3Spec defines the desired state of NodePoolV3

@@ -1,0 +1,60 @@
+apiVersion: fgs.opentelekomcloud.m.crossplane.io/v1alpha1
+kind: FunctionV2
+metadata:
+  annotations:
+    meta.upbound.io/example-id: fgs/v1alpha1/aliasv2
+  labels:
+    testing.upbound.io/example-name: fgs-alias-function
+  name: fgs-alias-fn-${Rand.RFC1123Subdomain}
+  namespace: test
+spec:
+  forProvider:
+    app: default
+    codeType: inline
+    description: Created by Crossplane
+    funcCode: ZGVmIGhhbmRsZXIoZXZlbnQsIGNvbnRleHQpOgogICAgcmV0dXJuICJIZWxsbyBXb3JsZCIK
+    handler: index.handler
+    memorySize: 128
+    name: fgs-alias-fn-${Rand.RFC1123Subdomain}
+    runtime: Python3.9
+    timeout: 3
+
+---
+
+apiVersion: fgs.opentelekomcloud.m.crossplane.io/v1alpha1
+kind: PublishVersionV2
+metadata:
+  annotations:
+    meta.upbound.io/example-id: fgs/v1alpha1/aliasv2
+  labels:
+    testing.upbound.io/example-name: fgs-version
+  name: fgs-ver-${Rand.RFC1123Subdomain}
+  namespace: test
+spec:
+  forProvider:
+    functionSelector:
+      matchLabels:
+        testing.upbound.io/example-name: fgs-alias-function
+    version: v1
+
+---
+
+apiVersion: fgs.opentelekomcloud.m.crossplane.io/v1alpha1
+kind: AliasV2
+metadata:
+  annotations:
+    crossplane.io/external-name: stable
+    meta.upbound.io/example-id: fgs/v1alpha1/aliasv2
+  labels:
+    testing.upbound.io/example-name: fgs-alias
+  name: fgs-alias-${Rand.RFC1123Subdomain}
+  namespace: test
+spec:
+  forProvider:
+    description: Created by Crossplane
+    functionSelector:
+      matchLabels:
+        testing.upbound.io/example-name: fgs-alias-function
+    versionSelector:
+      matchLabels:
+        testing.upbound.io/example-name: fgs-version

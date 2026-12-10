@@ -73,9 +73,21 @@ spec:
                 type: string
               forProvider:
                 properties:
+                  functionAliasUri:
+                    description: |-
+                      Specifies the version alias URN of the function graph resource.
+                      If both function_alias_uri and function_version are specified, the alias URN is used and the version
+                      is ignored.
+                    type: string
                   functionUrn:
-                    description: Specifies the uniform function URN of the function
-                      graph resource.
+                    description: |-
+                      Specifies the uniform function URN of the function graph resource,
+                      without version, e.g. urn:fss:eu-de:{project_id}:function:default:{function_name}.
+                    type: string
+                  functionVersion:
+                    description: |-
+                      Specifies the version of the function graph resource, e.g. latest.
+                      If omitted, the version suffix of function_urn is used.
                     type: string
                   gatewayId:
                     description: |-
@@ -143,9 +155,21 @@ spec:
                   for example because of an external controller is managing them, like an
                   autoscaler.
                 properties:
+                  functionAliasUri:
+                    description: |-
+                      Specifies the version alias URN of the function graph resource.
+                      If both function_alias_uri and function_version are specified, the alias URN is used and the version
+                      is ignored.
+                    type: string
                   functionUrn:
-                    description: Specifies the uniform function URN of the function
-                      graph resource.
+                    description: |-
+                      Specifies the uniform function URN of the function graph resource,
+                      without version, e.g. urn:fss:eu-de:{project_id}:function:default:{function_name}.
+                    type: string
+                  functionVersion:
+                    description: |-
+                      Specifies the version of the function graph resource, e.g. latest.
+                      If omitted, the version suffix of function_urn is used.
                     type: string
                   gatewayId:
                     description: |-
@@ -307,9 +331,21 @@ spec:
                   createdAt:
                     description: The creation time of the custom authorizer.
                     type: string
+                  functionAliasUri:
+                    description: |-
+                      Specifies the version alias URN of the function graph resource.
+                      If both function_alias_uri and function_version are specified, the alias URN is used and the version
+                      is ignored.
+                    type: string
                   functionUrn:
-                    description: Specifies the uniform function URN of the function
-                      graph resource.
+                    description: |-
+                      Specifies the uniform function URN of the function graph resource,
+                      without version, e.g. urn:fss:eu-de:{project_id}:function:default:{function_name}.
+                    type: string
+                  functionVersion:
+                    description: |-
+                      Specifies the version of the function graph resource, e.g. latest.
+                      If omitted, the version suffix of function_urn is used.
                     type: string
                   gatewayId:
                     description: |-

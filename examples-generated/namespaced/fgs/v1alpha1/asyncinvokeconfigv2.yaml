@@ -9,7 +9,9 @@ metadata:
   namespace: upbound-system
 spec:
   forProvider:
-    functionUrn: ${var.function_urn}
+    functionSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
     maxAsyncEventAgeInSeconds: 3500
     maxAsyncRetryAttempts: 2
     onFailure:

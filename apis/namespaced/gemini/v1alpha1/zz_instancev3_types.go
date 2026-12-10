@@ -61,16 +61,17 @@ type BackupStrategyParameters struct {
 type DatastoreInitParameters struct {
 
 	// Specifies the compatible API. The value can be cassandra for a
-	// GeminiDB Cassandra instance or influxdb for a GeminiDB Influx instance. Defaults to cassandra when the
+	// GeminiDB Cassandra instance, influxdb for a GeminiDB Influx instance or dynamodb for a GeminiDB
+	// DynamoDB-Compatible instance. Defaults to cassandra when the
 	// datastore block is omitted. Changing this parameter will create a new resource.
 	Engine *string `json:"engine,omitempty" tf:"engine,omitempty"`
 
 	// Specifies the storage engine. Only rocksDB is supported now,
-	// for both compatible APIs. Changing this parameter will create a new resource.
+	// for all compatible APIs. Changing this parameter will create a new resource.
 	StorageEngine *string `json:"storageEngine,omitempty" tf:"storage_engine,omitempty"`
 
 	// Specifies the database version. Use 3.11 for GeminiDB Cassandra and
-	// 1.7 for GeminiDB Influx. The versions actually available in your region can be queried with the
+	// GeminiDB DynamoDB-Compatible, and 1.7 for GeminiDB Influx. The versions actually available in your region can be queried with the
 	// opentelekomcloud_gemini_datastores_v3 data source. Defaults to 3.11 when the datastore block is omitted.
 	// Changing this parameter will create a new resource.
 	Version *string `json:"version,omitempty" tf:"version,omitempty"`
@@ -79,16 +80,17 @@ type DatastoreInitParameters struct {
 type DatastoreObservation struct {
 
 	// Specifies the compatible API. The value can be cassandra for a
-	// GeminiDB Cassandra instance or influxdb for a GeminiDB Influx instance. Defaults to cassandra when the
+	// GeminiDB Cassandra instance, influxdb for a GeminiDB Influx instance or dynamodb for a GeminiDB
+	// DynamoDB-Compatible instance. Defaults to cassandra when the
 	// datastore block is omitted. Changing this parameter will create a new resource.
 	Engine *string `json:"engine,omitempty" tf:"engine,omitempty"`
 
 	// Specifies the storage engine. Only rocksDB is supported now,
-	// for both compatible APIs. Changing this parameter will create a new resource.
+	// for all compatible APIs. Changing this parameter will create a new resource.
 	StorageEngine *string `json:"storageEngine,omitempty" tf:"storage_engine,omitempty"`
 
 	// Specifies the database version. Use 3.11 for GeminiDB Cassandra and
-	// 1.7 for GeminiDB Influx. The versions actually available in your region can be queried with the
+	// GeminiDB DynamoDB-Compatible, and 1.7 for GeminiDB Influx. The versions actually available in your region can be queried with the
 	// opentelekomcloud_gemini_datastores_v3 data source. Defaults to 3.11 when the datastore block is omitted.
 	// Changing this parameter will create a new resource.
 	Version *string `json:"version,omitempty" tf:"version,omitempty"`
@@ -97,18 +99,19 @@ type DatastoreObservation struct {
 type DatastoreParameters struct {
 
 	// Specifies the compatible API. The value can be cassandra for a
-	// GeminiDB Cassandra instance or influxdb for a GeminiDB Influx instance. Defaults to cassandra when the
+	// GeminiDB Cassandra instance, influxdb for a GeminiDB Influx instance or dynamodb for a GeminiDB
+	// DynamoDB-Compatible instance. Defaults to cassandra when the
 	// datastore block is omitted. Changing this parameter will create a new resource.
 	// +kubebuilder:validation:Optional
 	Engine *string `json:"engine" tf:"engine,omitempty"`
 
 	// Specifies the storage engine. Only rocksDB is supported now,
-	// for both compatible APIs. Changing this parameter will create a new resource.
+	// for all compatible APIs. Changing this parameter will create a new resource.
 	// +kubebuilder:validation:Optional
 	StorageEngine *string `json:"storageEngine" tf:"storage_engine,omitempty"`
 
 	// Specifies the database version. Use 3.11 for GeminiDB Cassandra and
-	// 1.7 for GeminiDB Influx. The versions actually available in your region can be queried with the
+	// GeminiDB DynamoDB-Compatible, and 1.7 for GeminiDB Influx. The versions actually available in your region can be queried with the
 	// opentelekomcloud_gemini_datastores_v3 data source. Defaults to 3.11 when the datastore block is omitted.
 	// Changing this parameter will create a new resource.
 	// +kubebuilder:validation:Optional
@@ -139,7 +142,7 @@ type InstanceV3InitParameters struct {
 
 	// Specifies the instance specifications, for example
 	// geminidb.cassandra.xlarge.8 or geminidb.influxdb-geminifs.xlarge.4. The flavor must match the engine
-	// selected in the datastore block. The available values can be queried with the
+	// and the DB instance type selected in the datastore block. The available values can be queried with the
 	// opentelekomcloud_gemini_flavors_v3 data source, for details see
 	// DB Instance Specifications.
 	Flavor *string `json:"flavor,omitempty" tf:"flavor,omitempty"`
@@ -149,7 +152,8 @@ type InstanceV3InitParameters struct {
 	// digits, hyphens (-), and underscores (_).
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// Specifies the number of nodes, ranges from 3 to 200. Defaults to 3.
+	// Specifies the number of nodes. Defaults to 3. The value ranges from 3 to 200 for
+	// GeminiDB Cassandra, from 2 to 9 for GeminiDB Influx and from 2 to 12 for GeminiDB DynamoDB-Compatible.
 	NodeNum *float64 `json:"nodeNum,omitempty" tf:"node_num,omitempty"`
 
 	// Specifies the database password. The value must be 8 to 32 characters in length,
@@ -178,8 +182,8 @@ type InstanceV3InitParameters struct {
 	// Specifies the VPC ID. Changing this parameter will create a new resource.
 	VPCID *string `json:"vpcId,omitempty" tf:"vpc_id,omitempty"`
 
-	// Specifies the storage space in GB. The value must be a multiple of 10. For both
-	// GeminiDB Cassandra and GeminiDB Influx DB instances, the minimum storage space is 100 GB, and the maximum storage
+	// Specifies the storage space in GB. The value must be a multiple of 10. For all
+	// GeminiDB DB instances, the minimum storage space is 100 GB, and the maximum storage
 	// space is related to the instance performance specifications.
 	VolumeSize *float64 `json:"volumeSize,omitempty" tf:"volume_size,omitempty"`
 }
@@ -211,7 +215,7 @@ type InstanceV3Observation struct {
 
 	// Specifies the instance specifications, for example
 	// geminidb.cassandra.xlarge.8 or geminidb.influxdb-geminifs.xlarge.4. The flavor must match the engine
-	// selected in the datastore block. The available values can be queried with the
+	// and the DB instance type selected in the datastore block. The available values can be queried with the
 	// opentelekomcloud_gemini_flavors_v3 data source, for details see
 	// DB Instance Specifications.
 	Flavor *string `json:"flavor,omitempty" tf:"flavor,omitempty"`
@@ -220,7 +224,7 @@ type InstanceV3Observation struct {
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
 	// Indicates the DB instance type. Cluster for GeminiDB Cassandra and CloudNativeCluster for
-	// GeminiDB Influx.
+	// GeminiDB Influx and GeminiDB DynamoDB-Compatible.
 	Mode *string `json:"mode,omitempty" tf:"mode,omitempty"`
 
 	// Specifies the instance name, which can be the same as an existing instance name. The value
@@ -228,7 +232,8 @@ type InstanceV3Observation struct {
 	// digits, hyphens (-), and underscores (_).
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// Specifies the number of nodes, ranges from 3 to 200. Defaults to 3.
+	// Specifies the number of nodes. Defaults to 3. The value ranges from 3 to 200 for
+	// GeminiDB Cassandra, from 2 to 9 for GeminiDB Influx and from 2 to 12 for GeminiDB DynamoDB-Compatible.
 	NodeNum *float64 `json:"nodeNum,omitempty" tf:"node_num,omitempty"`
 
 	// Indicates the instance nodes information. Structure is documented below.
@@ -267,8 +272,8 @@ type InstanceV3Observation struct {
 	// Specifies the VPC ID. Changing this parameter will create a new resource.
 	VPCID *string `json:"vpcId,omitempty" tf:"vpc_id,omitempty"`
 
-	// Specifies the storage space in GB. The value must be a multiple of 10. For both
-	// GeminiDB Cassandra and GeminiDB Influx DB instances, the minimum storage space is 100 GB, and the maximum storage
+	// Specifies the storage space in GB. The value must be a multiple of 10. For all
+	// GeminiDB DB instances, the minimum storage space is 100 GB, and the maximum storage
 	// space is related to the instance performance specifications.
 	VolumeSize *float64 `json:"volumeSize,omitempty" tf:"volume_size,omitempty"`
 }
@@ -302,7 +307,7 @@ type InstanceV3Parameters struct {
 
 	// Specifies the instance specifications, for example
 	// geminidb.cassandra.xlarge.8 or geminidb.influxdb-geminifs.xlarge.4. The flavor must match the engine
-	// selected in the datastore block. The available values can be queried with the
+	// and the DB instance type selected in the datastore block. The available values can be queried with the
 	// opentelekomcloud_gemini_flavors_v3 data source, for details see
 	// DB Instance Specifications.
 	// +kubebuilder:validation:Optional
@@ -314,7 +319,8 @@ type InstanceV3Parameters struct {
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// Specifies the number of nodes, ranges from 3 to 200. Defaults to 3.
+	// Specifies the number of nodes. Defaults to 3. The value ranges from 3 to 200 for
+	// GeminiDB Cassandra, from 2 to 9 for GeminiDB Influx and from 2 to 12 for GeminiDB DynamoDB-Compatible.
 	// +kubebuilder:validation:Optional
 	NodeNum *float64 `json:"nodeNum,omitempty" tf:"node_num,omitempty"`
 
@@ -351,8 +357,8 @@ type InstanceV3Parameters struct {
 	// +kubebuilder:validation:Optional
 	VPCID *string `json:"vpcId,omitempty" tf:"vpc_id,omitempty"`
 
-	// Specifies the storage space in GB. The value must be a multiple of 10. For both
-	// GeminiDB Cassandra and GeminiDB Influx DB instances, the minimum storage space is 100 GB, and the maximum storage
+	// Specifies the storage space in GB. The value must be a multiple of 10. For all
+	// GeminiDB DB instances, the minimum storage space is 100 GB, and the maximum storage
 	// space is related to the instance performance specifications.
 	// +kubebuilder:validation:Optional
 	VolumeSize *float64 `json:"volumeSize,omitempty" tf:"volume_size,omitempty"`

@@ -16,8 +16,18 @@ import (
 
 type CustomAuthorizerV2InitParameters struct {
 
-	// Specifies the uniform function URN of the function graph resource.
+	// Specifies the version alias URN of the function graph resource.
+	// If both function_alias_uri and function_version are specified, the alias URN is used and the version
+	// is ignored.
+	FunctionAliasURI *string `json:"functionAliasUri,omitempty" tf:"function_alias_uri,omitempty"`
+
+	// Specifies the uniform function URN of the function graph resource,
+	// without version, e.g. urn:fss:eu-de:{project_id}:function:default:{function_name}.
 	FunctionUrn *string `json:"functionUrn,omitempty" tf:"function_urn,omitempty"`
+
+	// Specifies the version of the function graph resource, e.g. latest.
+	// If omitted, the version suffix of function_urn is used.
+	FunctionVersion *string `json:"functionVersion,omitempty" tf:"function_version,omitempty"`
 
 	// Specifies an ID of the APIGW dedicated instance to which the
 	// custom authorizer belongs to.
@@ -54,8 +64,18 @@ type CustomAuthorizerV2Observation struct {
 	// The creation time of the custom authorizer.
 	CreatedAt *string `json:"createdAt,omitempty" tf:"created_at,omitempty"`
 
-	// Specifies the uniform function URN of the function graph resource.
+	// Specifies the version alias URN of the function graph resource.
+	// If both function_alias_uri and function_version are specified, the alias URN is used and the version
+	// is ignored.
+	FunctionAliasURI *string `json:"functionAliasUri,omitempty" tf:"function_alias_uri,omitempty"`
+
+	// Specifies the uniform function URN of the function graph resource,
+	// without version, e.g. urn:fss:eu-de:{project_id}:function:default:{function_name}.
 	FunctionUrn *string `json:"functionUrn,omitempty" tf:"function_urn,omitempty"`
+
+	// Specifies the version of the function graph resource, e.g. latest.
+	// If omitted, the version suffix of function_urn is used.
+	FunctionVersion *string `json:"functionVersion,omitempty" tf:"function_version,omitempty"`
 
 	// Specifies an ID of the APIGW dedicated instance to which the
 	// custom authorizer belongs to.
@@ -95,9 +115,21 @@ type CustomAuthorizerV2Observation struct {
 
 type CustomAuthorizerV2Parameters struct {
 
-	// Specifies the uniform function URN of the function graph resource.
+	// Specifies the version alias URN of the function graph resource.
+	// If both function_alias_uri and function_version are specified, the alias URN is used and the version
+	// is ignored.
+	// +kubebuilder:validation:Optional
+	FunctionAliasURI *string `json:"functionAliasUri,omitempty" tf:"function_alias_uri,omitempty"`
+
+	// Specifies the uniform function URN of the function graph resource,
+	// without version, e.g. urn:fss:eu-de:{project_id}:function:default:{function_name}.
 	// +kubebuilder:validation:Optional
 	FunctionUrn *string `json:"functionUrn,omitempty" tf:"function_urn,omitempty"`
+
+	// Specifies the version of the function graph resource, e.g. latest.
+	// If omitted, the version suffix of function_urn is used.
+	// +kubebuilder:validation:Optional
+	FunctionVersion *string `json:"functionVersion,omitempty" tf:"function_version,omitempty"`
 
 	// Specifies an ID of the APIGW dedicated instance to which the
 	// custom authorizer belongs to.

@@ -71,6 +71,7 @@ type PoliciesParameters struct {
 type UserPermissionV1InitParameters struct {
 
 	// Indicates the ID of primary DMS instance.
+	// Changing this creates a new resource.
 	// +crossplane:generate:reference:type=github.com/opentelekomcloud/provider-opentelekomcloud/apis/namespaced/dms/v1alpha1.DedicatedInstanceV2
 	// +crossplane:generate:reference:refFieldName=InstanceRef
 	// +crossplane:generate:reference:selectorFieldName=InstanceSelector
@@ -85,10 +86,12 @@ type UserPermissionV1InitParameters struct {
 	InstanceSelector *v1.NamespacedSelector `json:"instanceSelector,omitempty" tf:"-"`
 
 	// Indicates policy configuration for the topic.
+	// Changing this replaces the policies of the topic in place.
 	// Supported fields:
 	Policies []PoliciesInitParameters `json:"policies,omitempty" tf:"policies,omitempty"`
 
 	// Indicates the name of a topic.
+	// Changing this creates a new resource.
 	// +crossplane:generate:reference:type=github.com/opentelekomcloud/provider-opentelekomcloud/apis/namespaced/dms/v1alpha1.TopicV2
 	// +crossplane:generate:reference:refFieldName=TopicRef
 	// +crossplane:generate:reference:selectorFieldName=TopicSelector
@@ -107,13 +110,16 @@ type UserPermissionV1Observation struct {
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
 	// Indicates the ID of primary DMS instance.
+	// Changing this creates a new resource.
 	InstanceID *string `json:"instanceId,omitempty" tf:"instance_id,omitempty"`
 
 	// Indicates policy configuration for the topic.
+	// Changing this replaces the policies of the topic in place.
 	// Supported fields:
 	Policies []PoliciesObservation `json:"policies,omitempty" tf:"policies,omitempty"`
 
 	// Indicates the name of a topic.
+	// Changing this creates a new resource.
 	TopicName *string `json:"topicName,omitempty" tf:"topic_name,omitempty"`
 
 	// Indicates topic type. 0: common topic; 1: system (internal) topic.
@@ -123,6 +129,7 @@ type UserPermissionV1Observation struct {
 type UserPermissionV1Parameters struct {
 
 	// Indicates the ID of primary DMS instance.
+	// Changing this creates a new resource.
 	// +crossplane:generate:reference:type=github.com/opentelekomcloud/provider-opentelekomcloud/apis/namespaced/dms/v1alpha1.DedicatedInstanceV2
 	// +crossplane:generate:reference:refFieldName=InstanceRef
 	// +crossplane:generate:reference:selectorFieldName=InstanceSelector
@@ -138,11 +145,13 @@ type UserPermissionV1Parameters struct {
 	InstanceSelector *v1.NamespacedSelector `json:"instanceSelector,omitempty" tf:"-"`
 
 	// Indicates policy configuration for the topic.
+	// Changing this replaces the policies of the topic in place.
 	// Supported fields:
 	// +kubebuilder:validation:Optional
 	Policies []PoliciesParameters `json:"policies,omitempty" tf:"policies,omitempty"`
 
 	// Indicates the name of a topic.
+	// Changing this creates a new resource.
 	// +crossplane:generate:reference:type=github.com/opentelekomcloud/provider-opentelekomcloud/apis/namespaced/dms/v1alpha1.TopicV2
 	// +crossplane:generate:reference:refFieldName=TopicRef
 	// +crossplane:generate:reference:selectorFieldName=TopicSelector

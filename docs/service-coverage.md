@@ -34,7 +34,7 @@ We are continuously onboarding more services. If you have a use case for a servi
 | Dedicated Load Balancer | [dlb](../examples/namespaced/lb) | lb.opentelekomcloud.m.crossplane.io | 🟢 Verified |
 | Block Storage Service | blockstorage | blockstorage.opentelekomcloud.m.crossplane.io | 🔵 Available |
 | Image Management Service | ims | ims.opentelekomcloud.m.crossplane.io<br>images.opentelekomcloud.m.crossplane.io | 🔵 Available |
-| FunctionGraph | fgs | fgs.opentelekomcloud.m.crossplane.io | 🔵 Available |
+| FunctionGraph | [fgs](../examples/namespaced/fgs) | fgs.opentelekomcloud.m.crossplane.io | 🔵 Available |
 | Dedicated Host | deh | deh.opentelekomcloud.m.crossplane.io | 🔵 Available |
 | Cloud Trace Service | cts | cts.opentelekomcloud.m.crossplane.io | 🔵 Available |
 | Tag Management Service | tms | tms.opentelekomcloud.m.crossplane.io | 🔵 Available |

@@ -9,7 +9,9 @@ metadata:
   namespace: upbound-system
 spec:
   forProvider:
-    agency: ${var.agency_name}
+    agencySelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
     app: default
     codeType: inline
     description: fuction test

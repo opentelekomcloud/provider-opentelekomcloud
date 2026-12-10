@@ -9,6 +9,7 @@ metadata:
 spec:
   forProvider:
     functionUrn: ${var.function_urn}
+    functionVersion: latest
     gatewayId: ${var.gateway_id}
     identity:
     - location: QUERY

@@ -48,13 +48,16 @@ type PoliciesParameters struct {
 type UserPermissionV1InitParameters struct {
 
 	// Indicates the ID of primary DMS instance.
+	// Changing this creates a new resource.
 	InstanceID *string `json:"instanceId,omitempty" tf:"instance_id,omitempty"`
 
 	// Indicates policy configuration for the topic.
+	// Changing this replaces the policies of the topic in place.
 	// Supported fields:
 	Policies []PoliciesInitParameters `json:"policies,omitempty" tf:"policies,omitempty"`
 
 	// Indicates the name of a topic.
+	// Changing this creates a new resource.
 	TopicName *string `json:"topicName,omitempty" tf:"topic_name,omitempty"`
 }
 
@@ -62,13 +65,16 @@ type UserPermissionV1Observation struct {
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
 	// Indicates the ID of primary DMS instance.
+	// Changing this creates a new resource.
 	InstanceID *string `json:"instanceId,omitempty" tf:"instance_id,omitempty"`
 
 	// Indicates policy configuration for the topic.
+	// Changing this replaces the policies of the topic in place.
 	// Supported fields:
 	Policies []PoliciesObservation `json:"policies,omitempty" tf:"policies,omitempty"`
 
 	// Indicates the name of a topic.
+	// Changing this creates a new resource.
 	TopicName *string `json:"topicName,omitempty" tf:"topic_name,omitempty"`
 
 	// Indicates topic type. 0: common topic; 1: system (internal) topic.
@@ -78,15 +84,18 @@ type UserPermissionV1Observation struct {
 type UserPermissionV1Parameters struct {
 
 	// Indicates the ID of primary DMS instance.
+	// Changing this creates a new resource.
 	// +kubebuilder:validation:Optional
 	InstanceID *string `json:"instanceId,omitempty" tf:"instance_id,omitempty"`
 
 	// Indicates policy configuration for the topic.
+	// Changing this replaces the policies of the topic in place.
 	// Supported fields:
 	// +kubebuilder:validation:Optional
 	Policies []PoliciesParameters `json:"policies,omitempty" tf:"policies,omitempty"`
 
 	// Indicates the name of a topic.
+	// Changing this creates a new resource.
 	// +kubebuilder:validation:Optional
 	TopicName *string `json:"topicName,omitempty" tf:"topic_name,omitempty"`
 }

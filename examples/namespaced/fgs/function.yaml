@@ -1,0 +1,146 @@
+apiVersion: lts.opentelekomcloud.m.crossplane.io/v1alpha1
+kind: GroupV2
+metadata:
+  annotations:
+    meta.upbound.io/example-id: fgs/v1alpha1/functionv2
+  labels:
+    testing.upbound.io/example-name: fgs-log-group
+  name: fgs-lg-${Rand.RFC1123Subdomain}
+  namespace: test
+spec:
+  forProvider:
+    groupName: fgs-lg-${Rand.RFC1123Subdomain}
+    ttlInDays: 7
+
+---
+
+apiVersion: lts.opentelekomcloud.m.crossplane.io/v1alpha1
+kind: StreamV2
+metadata:
+  annotations:
+    meta.upbound.io/example-id: fgs/v1alpha1/functionv2
+  labels:
+    testing.upbound.io/example-name: fgs-log-stream
+  name: fgs-ls-${Rand.RFC1123Subdomain}
+  namespace: test
+spec:
+  forProvider:
+    logGroupSelector:
+      matchLabels:
+        testing.upbound.io/example-name: fgs-log-group
+    streamName: fgs-ls-${Rand.RFC1123Subdomain}
+
+---
+
+apiVersion: fgs.opentelekomcloud.m.crossplane.io/v1alpha1
+kind: DependencyVersionV2
+metadata:
+  annotations:
+    meta.upbound.io/example-id: fgs/v1alpha1/functionv2
+  labels:
+    testing.upbound.io/example-name: fgs-dependency
+  name: fgs-dep-${Rand.RFC1123Subdomain}
+  namespace: test
+spec:
+  forProvider:
+    description: Created by Crossplane
+    link: https://regr-func-graph.obs.eu-de.otc.t-systems.com/requirements.zip
+    name: fgs-dep-${Rand.RFC1123Subdomain}
+    runtime: Python3.9
+
+---
+
+apiVersion: fgs.opentelekomcloud.m.crossplane.io/v1alpha1
+kind: FunctionV2
+metadata:
+  annotations:
+    meta.upbound.io/example-id: fgs/v1alpha1/functionv2
+  labels:
+    testing.upbound.io/example-name: fgs-function
+  name: fgs-fn-${Rand.RFC1123Subdomain}
+  namespace: test
+spec:
+  forProvider:
+    app: default
+    codeType: inline
+    dependencySelector:
+      matchLabels:
+        testing.upbound.io/example-name: fgs-dependency
+    description: Created by Crossplane
+    funcCode: ZGVmIGhhbmRsZXIoZXZlbnQsIGNvbnRleHQpOgogICAgcmV0dXJuICJIZWxsbyBXb3JsZCIK
+    handler: index.handler
+    logGroupName: fgs-lg-${Rand.RFC1123Subdomain}
+    logGroupSelector:
+      matchLabels:
+        testing.upbound.io/example-name: fgs-log-group
+    logStreamSelector:
+      matchLabels:
+        testing.upbound.io/example-name: fgs-log-stream
+    logTopicName: fgs-ls-${Rand.RFC1123Subdomain}
+    memorySize: 128
+    name: fgs-fn-${Rand.RFC1123Subdomain}
+    runtime: Python3.9
+    timeout: 3
+
+---
+
+apiVersion: fgs.opentelekomcloud.m.crossplane.io/v1alpha1
+kind: TriggerV2
+metadata:
+  annotations:
+    meta.upbound.io/example-id: fgs/v1alpha1/functionv2
+  labels:
+    testing.upbound.io/example-name: fgs-trigger
+  name: fgs-trg-${Rand.RFC1123Subdomain}
+  namespace: test
+spec:
+  forProvider:
+    eventData: |-
+      {
+        "name": "fgs-timer",
+        "schedule_type": "Rate",
+        "user_event": "Created by Crossplane",
+        "schedule": "3m"
+      }
+    functionSelector:
+      matchLabels:
+        testing.upbound.io/example-name: fgs-function
+    type: TIMER
+
+---
+
+apiVersion: fgs.opentelekomcloud.m.crossplane.io/v1alpha1
+kind: EventV2
+metadata:
+  annotations:
+    meta.upbound.io/example-id: fgs/v1alpha1/functionv2
+  labels:
+    testing.upbound.io/example-name: fgs-event
+  name: fgs-evt-${Rand.RFC1123Subdomain}
+  namespace: test
+spec:
+  forProvider:
+    content: eyJtZXNzYWdlIjoiaGVsbG8gZnJvbSBjcm9zc3BsYW5lIn0=
+    functionSelector:
+      matchLabels:
+        testing.upbound.io/example-name: fgs-function
+    name: fgs-event
+
+---
+
+apiVersion: fgs.opentelekomcloud.m.crossplane.io/v1alpha1
+kind: AsyncInvokeConfigV2
+metadata:
+  annotations:
+    meta.upbound.io/example-id: fgs/v1alpha1/functionv2
+  labels:
+    testing.upbound.io/example-name: fgs-async-config
+  name: fgs-async-${Rand.RFC1123Subdomain}
+  namespace: test
+spec:
+  forProvider:
+    functionSelector:
+      matchLabels:
+        testing.upbound.io/example-name: fgs-function
+    maxAsyncEventAgeInSeconds: 3500
+    maxAsyncRetryAttempts: 2
