@@ -30,6 +30,21 @@ const (
 	// in this package.
 	FipAddressExtractor = SelfPackagePath + ".ExtractFipAddress()"
 
+	// FunctionURNExtractor extracts the unversioned FunctionGraph URN from status.atProvider.urn.
+	FunctionURNExtractor = "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"urn\",true)"
+
+	// DependencyVersionIDExtractor extracts status.atProvider.version_id.
+	DependencyVersionIDExtractor = "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"version_id\",true)"
+
+	// FunctionVersionExtractor extracts the FunctionGraph version from status.atProvider.version.
+	FunctionVersionExtractor = "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"version\",true)"
+
+	// LtsGroupNameExtractor extracts status.atProvider.group_name.
+	LtsGroupNameExtractor = "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"group_name\",true)"
+
+	// LtsStreamNameExtractor extracts status.atProvider.stream_name.
+	LtsStreamNameExtractor = "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"stream_name\",true)"
+
 	// SubnetCIDRExtractor is the golang path to ExtractSubnetCIDR function
 	// in this package.
 	SubnetCIDRExtractor = SelfPackagePath + ".ExtractSubnetCIDR()"
@@ -388,4 +403,15 @@ func (r PolicyResourceReplacer) replacePolicy(params map[string]any, policy, buc
 	}
 	params["policy"] = string(modifiedPolicy)
 	return params, nil
+}
+
+// FixPublishVersionExample patches the upstream fgs_publish_version_v2 example,
+// which sets the non-existent "description" and omits the required "version".
+func FixPublishVersionExample(r *config.Resource) {
+	if r.MetaResource == nil || len(r.MetaResource.Examples) == 0 {
+		return
+	}
+	ex := &r.MetaResource.Examples[0]
+	_ = ex.Paved.DeleteField("description")
+	_ = ex.Paved.SetValue("version", "v1")
 }

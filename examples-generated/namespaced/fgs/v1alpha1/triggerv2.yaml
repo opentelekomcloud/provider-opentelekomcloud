@@ -16,5 +16,7 @@ spec:
           "user_event" : "Created by terraform script",
           "schedule" : "3m"
         })}
-    functionUrn: ${var.function_urn}
+    functionSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
     type: TIMER
