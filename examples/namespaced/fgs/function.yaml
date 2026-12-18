@@ -69,14 +69,18 @@ spec:
     description: Created by Crossplane
     funcCode: ZGVmIGhhbmRsZXIoZXZlbnQsIGNvbnRleHQpOgogICAgcmV0dXJuICJIZWxsbyBXb3JsZCIK
     handler: index.handler
-    logGroupName: fgs-lg-${Rand.RFC1123Subdomain}
+    logGroupNameSelector:
+      matchLabels:
+        testing.upbound.io/example-name: fgs-log-group
     logGroupSelector:
       matchLabels:
         testing.upbound.io/example-name: fgs-log-group
+    logStreamNameSelector:
+      matchLabels:
+        testing.upbound.io/example-name: fgs-log-stream
     logStreamSelector:
       matchLabels:
         testing.upbound.io/example-name: fgs-log-stream
-    logTopicName: fgs-ls-${Rand.RFC1123Subdomain}
     memorySize: 128
     name: fgs-fn-${Rand.RFC1123Subdomain}
     runtime: Python3.9

@@ -244,6 +244,23 @@ func (mg *FunctionV2) ResolveReferences(ctx context.Context, c client.Reader) er
 	mg.Spec.ForProvider.LogGroupRef = rsp.ResolvedReference
 
 	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.LogGroupName),
+		Extract:      resource.ExtractParamPath("group_name", true),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.LogGroupNameRef,
+		Selector:     mg.Spec.ForProvider.LogGroupNameSelector,
+		To: reference.To{
+			List:    &v1alpha11.GroupV2List{},
+			Managed: &v1alpha11.GroupV2{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.LogGroupName")
+	}
+	mg.Spec.ForProvider.LogGroupName = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.LogGroupNameRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
 		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.LogTopicID),
 		Extract:      reference.ExternalName(),
 		Namespace:    mg.GetNamespace(),
@@ -259,6 +276,23 @@ func (mg *FunctionV2) ResolveReferences(ctx context.Context, c client.Reader) er
 	}
 	mg.Spec.ForProvider.LogTopicID = reference.ToPtrValue(rsp.ResolvedValue)
 	mg.Spec.ForProvider.LogStreamRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.LogTopicName),
+		Extract:      resource.ExtractParamPath("stream_name", true),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.LogStreamNameRef,
+		Selector:     mg.Spec.ForProvider.LogStreamNameSelector,
+		To: reference.To{
+			List:    &v1alpha11.StreamV2List{},
+			Managed: &v1alpha11.StreamV2{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.LogTopicName")
+	}
+	mg.Spec.ForProvider.LogTopicName = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.LogStreamNameRef = rsp.ResolvedReference
 
 	for i3 := 0; i3 < len(mg.Spec.ForProvider.NetworkController); i3++ {
 		for i4 := 0; i4 < len(mg.Spec.ForProvider.NetworkController[i3].TriggerAccessVpcs); i4++ {
@@ -384,6 +418,23 @@ func (mg *FunctionV2) ResolveReferences(ctx context.Context, c client.Reader) er
 	mg.Spec.InitProvider.LogGroupRef = rsp.ResolvedReference
 
 	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.LogGroupName),
+		Extract:      resource.ExtractParamPath("group_name", true),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.InitProvider.LogGroupNameRef,
+		Selector:     mg.Spec.InitProvider.LogGroupNameSelector,
+		To: reference.To{
+			List:    &v1alpha11.GroupV2List{},
+			Managed: &v1alpha11.GroupV2{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.LogGroupName")
+	}
+	mg.Spec.InitProvider.LogGroupName = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.LogGroupNameRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
 		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.LogTopicID),
 		Extract:      reference.ExternalName(),
 		Namespace:    mg.GetNamespace(),
@@ -399,6 +450,23 @@ func (mg *FunctionV2) ResolveReferences(ctx context.Context, c client.Reader) er
 	}
 	mg.Spec.InitProvider.LogTopicID = reference.ToPtrValue(rsp.ResolvedValue)
 	mg.Spec.InitProvider.LogStreamRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.LogTopicName),
+		Extract:      resource.ExtractParamPath("stream_name", true),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.InitProvider.LogStreamNameRef,
+		Selector:     mg.Spec.InitProvider.LogStreamNameSelector,
+		To: reference.To{
+			List:    &v1alpha11.StreamV2List{},
+			Managed: &v1alpha11.StreamV2{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.LogTopicName")
+	}
+	mg.Spec.InitProvider.LogTopicName = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.LogStreamNameRef = rsp.ResolvedReference
 
 	for i3 := 0; i3 < len(mg.Spec.InitProvider.NetworkController); i3++ {
 		for i4 := 0; i4 < len(mg.Spec.InitProvider.NetworkController[i3].TriggerAccessVpcs); i4++ {

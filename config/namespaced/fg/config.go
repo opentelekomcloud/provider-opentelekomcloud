@@ -20,24 +20,28 @@ const (
 	tfVpcSubnetV1            = "opentelekomcloud_vpc_subnet_v1"
 	tfVpcV1                  = "opentelekomcloud_vpc_v1"
 
-	selectorFieldNameAgency     = "AgencySelector"
-	refFieldNameAgency          = "AgencyRef"
-	selectorFieldNameAppAgency  = "AppAgencySelector"
-	refFieldNameAppAgency       = "AppAgencyRef"
-	selectorFieldNameDependency = "DependencySelector"
-	refFieldNameDependency      = "DependencyRefs"
-	selectorFieldNameFunction   = "FunctionSelector"
-	refFieldNameFunction        = "FunctionRef"
-	selectorFieldNameLogGroup   = "LogGroupSelector"
-	refFieldNameLogGroup        = "LogGroupRef"
-	selectorFieldNameLogStream  = "LogStreamSelector"
-	refFieldNameLogStream       = "LogStreamRef"
-	selectorFieldNameSubnet     = "SubnetSelector"
-	refFieldNameSubnet          = "SubnetRef"
-	selectorFieldNameVersion    = "VersionSelector"
-	refFieldNameVersion         = "VersionRef"
-	selectorFieldNameVPC        = "VPCSelector"
-	refFieldNameVPC             = "VPCRef"
+	selectorFieldNameAgency        = "AgencySelector"
+	refFieldNameAgency             = "AgencyRef"
+	selectorFieldNameAppAgency     = "AppAgencySelector"
+	refFieldNameAppAgency          = "AppAgencyRef"
+	selectorFieldNameDependency    = "DependencySelector"
+	refFieldNameDependency         = "DependencyRefs"
+	selectorFieldNameFunction      = "FunctionSelector"
+	refFieldNameFunction           = "FunctionRef"
+	selectorFieldNameLogGroup      = "LogGroupSelector"
+	refFieldNameLogGroup           = "LogGroupRef"
+	selectorFieldNameLogGroupName  = "LogGroupNameSelector"
+	refFieldNameLogGroupName       = "LogGroupNameRef"
+	selectorFieldNameLogStream     = "LogStreamSelector"
+	refFieldNameLogStream          = "LogStreamRef"
+	selectorFieldNameLogStreamName = "LogStreamNameSelector"
+	refFieldNameLogStreamName      = "LogStreamNameRef"
+	selectorFieldNameSubnet        = "SubnetSelector"
+	refFieldNameSubnet             = "SubnetRef"
+	selectorFieldNameVersion       = "VersionSelector"
+	refFieldNameVersion            = "VersionRef"
+	selectorFieldNameVPC           = "VPCSelector"
+	refFieldNameVPC                = "VPCRef"
 )
 
 // functionLateInitIgnoredFields are Optional+Computed fields with RequiredWith
@@ -91,6 +95,18 @@ func configureFunction(r *config.Resource) {
 		TerraformName:     tfLtsStreamV2,
 		SelectorFieldName: selectorFieldNameLogStream,
 		RefFieldName:      refFieldNameLogStream,
+	}
+	r.References["log_group_name"] = config.Reference{
+		TerraformName:     tfLtsGroupV2,
+		Extractor:         common.LtsGroupNameExtractor,
+		SelectorFieldName: selectorFieldNameLogGroupName,
+		RefFieldName:      refFieldNameLogGroupName,
+	}
+	r.References["log_topic_name"] = config.Reference{
+		TerraformName:     tfLtsStreamV2,
+		Extractor:         common.LtsStreamNameExtractor,
+		SelectorFieldName: selectorFieldNameLogStreamName,
+		RefFieldName:      refFieldNameLogStreamName,
 	}
 	r.References["agency"] = config.Reference{
 		TerraformName:     tfIdentityAgencyV3,

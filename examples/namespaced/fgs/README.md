@@ -23,7 +23,9 @@ that reference the function.
 | Resource | Field | Resolved from |
 |----------|-------|---------------|
 | FunctionV2 | `logGroupSelector` → `logGroupId` | GroupV2 ID |
+| FunctionV2 | `logGroupNameSelector` → `logGroupName` | GroupV2 `groupName` |
 | FunctionV2 | `logStreamSelector` → `logTopicId` | StreamV2 ID |
+| FunctionV2 | `logStreamNameSelector` → `logTopicName` | StreamV2 `streamName` |
 | FunctionV2 | `dependencySelector` → `dependList` | DependencyVersionV2 `versionId` |
 | TriggerV2, EventV2, AsyncInvokeConfigV2 | `functionSelector` → `functionUrn` | FunctionV2 `urn` |
 
@@ -32,7 +34,7 @@ that reference the function.
 | Item | Where | What to do |
 |------|-------|-----------|
 | `${Rand.RFC1123Subdomain}` | names of all resources | Replace with a unique RFC1123-compatible suffix (or leave for the example generator to substitute) |
-| `logGroupName` / `logTopicName` | FunctionV2 | Must match `groupName` of GroupV2 and `streamName` of StreamV2 (Terraform requires them together with the IDs) |
+| `logGroupName` / `logTopicName` | FunctionV2 | Resolved from GroupV2 / StreamV2 via `logGroupNameSelector` / `logStreamNameSelector`; if set explicitly, must match `groupName` / `streamName` (Terraform requires them together with the IDs) |
 | `link` | DependencyVersionV2 | OBS URL of the dependency ZIP - change to a package reachable in your region |
 | `runtime: Python3.9` | DependencyVersionV2, FunctionV2 | Change to the runtime you need (must match between function and dependency) |
 | `funcCode` | FunctionV2 | Base64-encoded inline code |

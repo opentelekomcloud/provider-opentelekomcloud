@@ -389,7 +389,19 @@ type FunctionV2InitParameters struct {
 	LogGroupID *string `json:"logGroupId,omitempty" tf:"log_group_id,omitempty"`
 
 	// Specifies the name of the LTS log group.
+	// +crossplane:generate:reference:type=github.com/opentelekomcloud/provider-opentelekomcloud/apis/namespaced/lts/v1alpha1.GroupV2
+	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath("group_name",true)
+	// +crossplane:generate:reference:refFieldName=LogGroupNameRef
+	// +crossplane:generate:reference:selectorFieldName=LogGroupNameSelector
 	LogGroupName *string `json:"logGroupName,omitempty" tf:"log_group_name,omitempty"`
+
+	// Reference to a GroupV2 in lts to populate logGroupName.
+	// +kubebuilder:validation:Optional
+	LogGroupNameRef *v1.NamespacedReference `json:"logGroupNameRef,omitempty" tf:"-"`
+
+	// Selector for a GroupV2 in lts to populate logGroupName.
+	// +kubebuilder:validation:Optional
+	LogGroupNameSelector *v1.NamespacedSelector `json:"logGroupNameSelector,omitempty" tf:"-"`
 
 	// Reference to a GroupV2 in lts to populate logGroupId.
 	// +kubebuilder:validation:Optional
@@ -398,6 +410,14 @@ type FunctionV2InitParameters struct {
 	// Selector for a GroupV2 in lts to populate logGroupId.
 	// +kubebuilder:validation:Optional
 	LogGroupSelector *v1.NamespacedSelector `json:"logGroupSelector,omitempty" tf:"-"`
+
+	// Reference to a StreamV2 in lts to populate logTopicName.
+	// +kubebuilder:validation:Optional
+	LogStreamNameRef *v1.NamespacedReference `json:"logStreamNameRef,omitempty" tf:"-"`
+
+	// Selector for a StreamV2 in lts to populate logTopicName.
+	// +kubebuilder:validation:Optional
+	LogStreamNameSelector *v1.NamespacedSelector `json:"logStreamNameSelector,omitempty" tf:"-"`
 
 	// Reference to a StreamV2 in lts to populate logTopicId.
 	// +kubebuilder:validation:Optional
@@ -414,6 +434,10 @@ type FunctionV2InitParameters struct {
 	LogTopicID *string `json:"logTopicId,omitempty" tf:"log_topic_id,omitempty"`
 
 	// Specifies the name of the LTS stream.
+	// +crossplane:generate:reference:type=github.com/opentelekomcloud/provider-opentelekomcloud/apis/namespaced/lts/v1alpha1.StreamV2
+	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath("stream_name",true)
+	// +crossplane:generate:reference:refFieldName=LogStreamNameRef
+	// +crossplane:generate:reference:selectorFieldName=LogStreamNameSelector
 	LogTopicName *string `json:"logTopicName,omitempty" tf:"log_topic_name,omitempty"`
 
 	// Specifies the custom tags configuration that used to filter the LTS logs.
@@ -920,8 +944,20 @@ type FunctionV2Parameters struct {
 	LogGroupID *string `json:"logGroupId,omitempty" tf:"log_group_id,omitempty"`
 
 	// Specifies the name of the LTS log group.
+	// +crossplane:generate:reference:type=github.com/opentelekomcloud/provider-opentelekomcloud/apis/namespaced/lts/v1alpha1.GroupV2
+	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath("group_name",true)
+	// +crossplane:generate:reference:refFieldName=LogGroupNameRef
+	// +crossplane:generate:reference:selectorFieldName=LogGroupNameSelector
 	// +kubebuilder:validation:Optional
 	LogGroupName *string `json:"logGroupName,omitempty" tf:"log_group_name,omitempty"`
+
+	// Reference to a GroupV2 in lts to populate logGroupName.
+	// +kubebuilder:validation:Optional
+	LogGroupNameRef *v1.NamespacedReference `json:"logGroupNameRef,omitempty" tf:"-"`
+
+	// Selector for a GroupV2 in lts to populate logGroupName.
+	// +kubebuilder:validation:Optional
+	LogGroupNameSelector *v1.NamespacedSelector `json:"logGroupNameSelector,omitempty" tf:"-"`
 
 	// Reference to a GroupV2 in lts to populate logGroupId.
 	// +kubebuilder:validation:Optional
@@ -930,6 +966,14 @@ type FunctionV2Parameters struct {
 	// Selector for a GroupV2 in lts to populate logGroupId.
 	// +kubebuilder:validation:Optional
 	LogGroupSelector *v1.NamespacedSelector `json:"logGroupSelector,omitempty" tf:"-"`
+
+	// Reference to a StreamV2 in lts to populate logTopicName.
+	// +kubebuilder:validation:Optional
+	LogStreamNameRef *v1.NamespacedReference `json:"logStreamNameRef,omitempty" tf:"-"`
+
+	// Selector for a StreamV2 in lts to populate logTopicName.
+	// +kubebuilder:validation:Optional
+	LogStreamNameSelector *v1.NamespacedSelector `json:"logStreamNameSelector,omitempty" tf:"-"`
 
 	// Reference to a StreamV2 in lts to populate logTopicId.
 	// +kubebuilder:validation:Optional
@@ -947,6 +991,10 @@ type FunctionV2Parameters struct {
 	LogTopicID *string `json:"logTopicId,omitempty" tf:"log_topic_id,omitempty"`
 
 	// Specifies the name of the LTS stream.
+	// +crossplane:generate:reference:type=github.com/opentelekomcloud/provider-opentelekomcloud/apis/namespaced/lts/v1alpha1.StreamV2
+	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath("stream_name",true)
+	// +crossplane:generate:reference:refFieldName=LogStreamNameRef
+	// +crossplane:generate:reference:selectorFieldName=LogStreamNameSelector
 	// +kubebuilder:validation:Optional
 	LogTopicName *string `json:"logTopicName,omitempty" tf:"log_topic_name,omitempty"`
 

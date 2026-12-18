@@ -1783,6 +1783,16 @@ func (in *FunctionV2InitParameters) DeepCopyInto(out *FunctionV2InitParameters) 
 		*out = new(string)
 		**out = **in
 	}
+	if in.LogGroupNameRef != nil {
+		in, out := &in.LogGroupNameRef, &out.LogGroupNameRef
+		*out = new(v1.NamespacedReference)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.LogGroupNameSelector != nil {
+		in, out := &in.LogGroupNameSelector, &out.LogGroupNameSelector
+		*out = new(v1.NamespacedSelector)
+		(*in).DeepCopyInto(*out)
+	}
 	if in.LogGroupRef != nil {
 		in, out := &in.LogGroupRef, &out.LogGroupRef
 		*out = new(v1.NamespacedReference)
@@ -1790,6 +1800,16 @@ func (in *FunctionV2InitParameters) DeepCopyInto(out *FunctionV2InitParameters) 
 	}
 	if in.LogGroupSelector != nil {
 		in, out := &in.LogGroupSelector, &out.LogGroupSelector
+		*out = new(v1.NamespacedSelector)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.LogStreamNameRef != nil {
+		in, out := &in.LogStreamNameRef, &out.LogStreamNameRef
+		*out = new(v1.NamespacedReference)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.LogStreamNameSelector != nil {
+		in, out := &in.LogStreamNameSelector, &out.LogStreamNameSelector
 		*out = new(v1.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
@@ -2543,6 +2563,16 @@ func (in *FunctionV2Parameters) DeepCopyInto(out *FunctionV2Parameters) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.LogGroupNameRef != nil {
+		in, out := &in.LogGroupNameRef, &out.LogGroupNameRef
+		*out = new(v1.NamespacedReference)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.LogGroupNameSelector != nil {
+		in, out := &in.LogGroupNameSelector, &out.LogGroupNameSelector
+		*out = new(v1.NamespacedSelector)
+		(*in).DeepCopyInto(*out)
+	}
 	if in.LogGroupRef != nil {
 		in, out := &in.LogGroupRef, &out.LogGroupRef
 		*out = new(v1.NamespacedReference)
@@ -2550,6 +2580,16 @@ func (in *FunctionV2Parameters) DeepCopyInto(out *FunctionV2Parameters) {
 	}
 	if in.LogGroupSelector != nil {
 		in, out := &in.LogGroupSelector, &out.LogGroupSelector
+		*out = new(v1.NamespacedSelector)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.LogStreamNameRef != nil {
+		in, out := &in.LogStreamNameRef, &out.LogStreamNameRef
+		*out = new(v1.NamespacedReference)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.LogStreamNameSelector != nil {
+		in, out := &in.LogStreamNameSelector, &out.LogStreamNameSelector
 		*out = new(v1.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}

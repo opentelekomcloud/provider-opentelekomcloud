@@ -39,6 +39,12 @@ const (
 	// FunctionVersionExtractor extracts the FunctionGraph version from status.atProvider.version.
 	FunctionVersionExtractor = "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"version\",true)"
 
+	// LtsGroupNameExtractor extracts status.atProvider.group_name.
+	LtsGroupNameExtractor = "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"group_name\",true)"
+
+	// LtsStreamNameExtractor extracts status.atProvider.stream_name.
+	LtsStreamNameExtractor = "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"stream_name\",true)"
+
 	// SubnetCIDRExtractor is the golang path to ExtractSubnetCIDR function
 	// in this package.
 	SubnetCIDRExtractor = SelfPackagePath + ".ExtractSubnetCIDR()"
