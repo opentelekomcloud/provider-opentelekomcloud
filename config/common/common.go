@@ -2,6 +2,7 @@ package common
 
 import (
 	"encoding/json"
+	"fmt"
 	"regexp"
 
 	xpref "github.com/crossplane/crossplane-runtime/v2/pkg/reference"
@@ -414,4 +415,33 @@ func FixPublishVersionExample(r *config.Resource) {
 	ex := &r.MetaResource.Examples[0]
 	_ = ex.Paved.DeleteField("description")
 	_ = ex.Paved.SetValue("version", "v1")
+}
+
+// JSONNormalizer rewrites JSON string fields to the compact, key-sorted form
+// produced by json.Marshal. Terraform providers that flatten API maps this way
+// otherwise report a permanent diff for user-formatted JSON.
+type JSONNormalizer struct {
+	Fields []string
+}
+
+func (n JSONNormalizer) Convert(params map[string]any, _ *config.Resource, mode config.Mode) (map[string]any, error) {
+	if mode != config.ToTerraform {
+		return params, nil
+	}
+	for _, f := range n.Fields {
+		s, ok := params[f].(string)
+		if !ok || s == "" {
+			continue
+		}
+		var v any
+		if err := json.Unmarshal([]byte(s), &v); err != nil {
+			return nil, fmt.Errorf("cannot unmarshal %s: %w", f, err)
+		}
+		b, err := json.Marshal(v)
+		if err != nil {
+			return nil, fmt.Errorf("cannot marshal %s: %w", f, err)
+		}
+		params[f] = string(b)
+	}
+	return params, nil
 }

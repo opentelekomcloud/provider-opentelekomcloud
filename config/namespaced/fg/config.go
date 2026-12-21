@@ -54,6 +54,7 @@ func Configure(p *config.Provider) {
 	p.AddResourceConfigurator(tfFgsFunctionV2, configureFunction)
 	p.AddResourceConfigurator(tfFgsAliasV2, configureAlias)
 	p.AddResourceConfigurator(tfFgsPublishVersionV2, common.FixPublishVersionExample)
+	p.AddResourceConfigurator(tfFgsTriggerV2, configureTrigger)
 
 	for _, name := range []string{tfFgsAliasV2, tfFgsAsyncInvokeConfigV2, tfFgsEventV2, tfFgsPublishVersionV2, tfFgsTriggerV2} {
 		p.AddResourceConfigurator(name, configureFunctionURNReference)
@@ -67,6 +68,13 @@ func configureAlias(r *config.Resource) {
 		SelectorFieldName: selectorFieldNameVersion,
 		RefFieldName:      refFieldNameVersion,
 	}
+}
+
+// configureTrigger normalizes event_data: TF Read returns it compact with sorted
+// keys, any other formatting causes a permanent diff and the update is rejected
+// for TIMER triggers (FSS.1153).
+func configureTrigger(r *config.Resource) {
+	r.TerraformConversions = append(r.TerraformConversions, common.JSONNormalizer{Fields: []string{"event_data"}})
 }
 
 func configureFunction(r *config.Resource) {
