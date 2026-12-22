@@ -1,0 +1,18 @@
+apiVersion: fgs.opentelekomcloud.m.crossplane.io/v1alpha1
+kind: AliasV2
+metadata:
+  annotations:
+    meta.upbound.io/example-id: fgs/v1alpha1/aliasv2
+  labels:
+    testing.upbound.io/example-name: test
+  name: test
+  namespace: upbound-system
+spec:
+  forProvider:
+    description: test alias
+    functionSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    versionSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example

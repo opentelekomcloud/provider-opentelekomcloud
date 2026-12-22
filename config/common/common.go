@@ -2,6 +2,7 @@ package common
 
 import (
 	"encoding/json"
+	"fmt"
 	"regexp"
 
 	xpref "github.com/crossplane/crossplane-runtime/v2/pkg/reference"
@@ -29,6 +30,21 @@ const (
 	// FipAddressExtractor is the golang path to ExtractFipAddress function
 	// in this package.
 	FipAddressExtractor = SelfPackagePath + ".ExtractFipAddress()"
+
+	// FunctionURNExtractor extracts the unversioned FunctionGraph URN from status.atProvider.urn.
+	FunctionURNExtractor = "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"urn\",true)"
+
+	// DependencyVersionIDExtractor extracts status.atProvider.version_id.
+	DependencyVersionIDExtractor = "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"version_id\",true)"
+
+	// FunctionVersionExtractor extracts the FunctionGraph version from status.atProvider.version.
+	FunctionVersionExtractor = "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"version\",true)"
+
+	// LtsGroupNameExtractor extracts status.atProvider.group_name.
+	LtsGroupNameExtractor = "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"group_name\",true)"
+
+	// LtsStreamNameExtractor extracts status.atProvider.stream_name.
+	LtsStreamNameExtractor = "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"stream_name\",true)"
 
 	// SubnetCIDRExtractor is the golang path to ExtractSubnetCIDR function
 	// in this package.
@@ -387,5 +403,45 @@ func (r PolicyResourceReplacer) replacePolicy(params map[string]any, policy, buc
 		return params, err
 	}
 	params["policy"] = string(modifiedPolicy)
+	return params, nil
+}
+
+// FixPublishVersionExample patches the upstream fgs_publish_version_v2 example,
+// which sets the non-existent "description" and omits the required "version".
+func FixPublishVersionExample(r *config.Resource) {
+	if r.MetaResource == nil || len(r.MetaResource.Examples) == 0 {
+		return
+	}
+	ex := &r.MetaResource.Examples[0]
+	_ = ex.Paved.DeleteField("description")
+	_ = ex.Paved.SetValue("version", "v1")
+}
+
+// JSONNormalizer rewrites JSON string fields to the compact, key-sorted form
+// produced by json.Marshal. Terraform providers that flatten API maps this way
+// otherwise report a permanent diff for user-formatted JSON.
+type JSONNormalizer struct {
+	Fields []string
+}
+
+func (n JSONNormalizer) Convert(params map[string]any, _ *config.Resource, mode config.Mode) (map[string]any, error) {
+	if mode != config.ToTerraform {
+		return params, nil
+	}
+	for _, f := range n.Fields {
+		s, ok := params[f].(string)
+		if !ok || s == "" {
+			continue
+		}
+		var v any
+		if err := json.Unmarshal([]byte(s), &v); err != nil {
+			return nil, fmt.Errorf("cannot unmarshal %s: %w", f, err)
+		}
+		b, err := json.Marshal(v)
+		if err != nil {
+			return nil, fmt.Errorf("cannot marshal %s: %w", f, err)
+		}
+		params[f] = string(b)
+	}
 	return params, nil
 }

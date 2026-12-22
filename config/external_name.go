@@ -146,6 +146,11 @@ var ExternalNameConfigs = map[string]config.ExternalName{
 	"opentelekomcloud_fgs_event_v2":               config.IdentifierFromProvider,
 	"opentelekomcloud_fgs_trigger_v2":             config.IdentifierFromProvider,
 	"opentelekomcloud_fgs_dependency_version_v2":  config.IdentifierFromProvider,
+	// TF ID is <function_urn>/<alias_name>.
+	"opentelekomcloud_fgs_alias_v2": config.TemplatedStringAsIdentifier("name", "{{ .parameters.function_urn }}/{{ .external_name }}"),
+	// TF ID is <function_urn>/<version>. Read errors on a missing version instead of
+	// reporting it gone, so the ID must stay empty until Create sets it.
+	"opentelekomcloud_fgs_publish_version_v2": config.IdentifierFromProvider,
 
 	// FW
 	"opentelekomcloud_fw_firewall_group_v2": config.IdentifierFromProvider,
